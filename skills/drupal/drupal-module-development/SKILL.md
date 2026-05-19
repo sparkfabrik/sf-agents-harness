@@ -19,6 +19,11 @@ check if they are working as expected in a real browser and that no new errors a
 NEVER CREATE OR EDIT CONFIGURATION YAML BY HAND! Change configuration in the site, through the admin UI or Drupal APIs,
 then export it with `drush config:export`. Follow the `drupal-config-management` skill.
 
+NEVER add `@phpstan-ignore`, `@SuppressWarnings`, `// phpcs:ignore`, or any other suppression annotation to silence QA
+errors. If you cannot fix the root cause of a QA failure with a clean code change, STOP and explain the problem to the
+user. Suppressions are a deliberate human decision, never an automated fix. See the `drupal-php-standards` skill for
+write-time prevention and the `drupal-qa` skill for the full fix protocol and the last-resort notification procedure.
+
 # Code Style and Standards
 
 Adhere to Drupal coding standards (PSR-12 with Drupal extensions). Use Coder and PHPCS for enforcement.
@@ -374,6 +379,9 @@ Key essentials:
 - Run all QA checks: `make drupal-qa`
 - Run individual tools: `make drupal-qa phpcs`, `make drupal-qa phpstan`, etc.
 - **NEVER** run QA tools from `bin/` directly — always use `make drupal-qa <tool>`
+- **NEVER** silence QA errors with suppression annotations — fix the root cause. See the
+  `drupal-php-standards` skill (write-time prevention) and `drupal-qa` skill (fix-time
+  remediation and last-resort user notification protocol).
 
 # Advanced Development Patterns
 
