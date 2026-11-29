@@ -10,7 +10,7 @@ Changes are grouped by date.
 
 ### Changed
 
-- `sf-writing-style`, `gh` and `glab` skills: issues, comments and PR/MR descriptions use short paragraphs, and a sentence naming three or more parallel items becomes a list; issues open with the problem in one bold-led sentence.
+- `sf-writing-style`, `gh` and `glab` skills: issues, comments and PR/MR descriptions use short paragraphs, a sentence packing three or more parallel phrases or clauses becomes a list, and issues open with the problem in one sentence.
 
 ## [2026-11-26]
 
