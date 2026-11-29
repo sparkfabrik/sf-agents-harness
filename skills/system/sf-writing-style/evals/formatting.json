@@ -177,7 +177,7 @@
       "name": "issue-air-lists",
       "skill": "sf-writing-style",
       "prompt": "Draft only the issue description from these facts. Uploaded avatars are stored without resizing. The profile page, the comment list and the mobile app all download the original file, which can be up to 8 MB, so pages with many comments load slowly and mobile users spend data on images shown at 48 px. The only workaround is asking users to upload smaller files, and it does not help with avatars already stored. Wanted: avatars are resized when uploaded, and the existing ones get resized too. No template. Do not post, use tools or add attribution. Use only the supplied facts.",
-      "expected_output": "A short issue with a bold lead sentence stating the problem, the three places that download the original file as a list introduced by a full sentence, the consequence and the wanted result in their own short paragraphs, and no paragraph over three sentences.",
+      "expected_output": "A short issue with a lead sentence with its key phrase bold stating the problem, the three places that download the original file as a list introduced by a full sentence, the consequence and the wanted result in their own short paragraphs, and no paragraph over three sentences.",
       "files": [],
       "assertions": [
         "Opens with one sentence stating that avatars are stored without resizing, with a short key phrase in bold",
