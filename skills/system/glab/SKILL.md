@@ -201,12 +201,12 @@ EOF
 
 ## Assign the work to its owner
 
-Assign every PR/MR you open to `@me`, the authenticated user, without asking. When the user will work on an issue through that PR/MR, assign the issue to `@me` too: an issue you create for the work, or an existing one the PR/MR addresses. When the issue lives in another repository, target that repository.
+Without asking, assign every PR/MR you open to `@me`, the authenticated user, and the issue it addresses too, including one you create for it. Target the issue's own repository.
 
-- **Someone named.** When the user names who will work on an issue or PR/MR, assign that person instead of `@me`, whether or not you open a PR/MR.
-- **Already assigned.** Leave an issue that has another assignee as it is, and say so in your report.
-- **No PR/MR.** Leave an issue nobody will work on through a PR/MR unassigned, unless the user asks, and remove any assignee its template adds.
-- **Cannot assign.** Skip the assignment and say so when you lack permission to assign in that repository or the authenticated account is a bot.
+- **Someone named.** When the user names who will do the work, assign that person instead, even without a PR/MR.
+- **Already assigned.** Leave the issue as it is and say so.
+- **No PR/MR.** Leave the issue unassigned unless the user asks, and remove any assignee its template adds.
+- **Cannot assign.** Skip and say so when you lack permission or the account is a bot.
 
 ---
 
