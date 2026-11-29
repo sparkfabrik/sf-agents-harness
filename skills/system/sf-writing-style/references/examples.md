@@ -82,6 +82,28 @@ After:
 
 Bold marks what a scanning reader must catch: the problem, the deadline, and the wanted result. Hostnames and ports are code because they are literal values to copy or search for. Dates and plain words stay as prose.
 
+## Issue with lists packed into a paragraph
+
+Before:
+
+> Scheduled exports skip archived customers. The nightly CSV job, the weekly PDF report and the manual export button all read customers through the same active-only filter, so archived customers with open invoices are missing from the files finance sends to the accountant. Finance has to add them by hand every month, and the PDF report has no way to include them at all.
+
+After:
+
+> **Scheduled exports skip archived customers.**
+>
+> These exports read customers through the same active-only filter:
+>
+> - the nightly CSV job;
+> - the weekly PDF report;
+> - the manual export button.
+>
+> Archived customers with open invoices are missing from the files finance sends to the accountant. Finance adds them by hand every month, and the PDF report cannot include them at all.
+>
+> **Wanted:** every export includes archived customers that have open invoices.
+
+The lead names the problem in one bold sentence. The three exports become a list introduced by a full sentence, and the consequence and the wanted result get their own short paragraphs. Narrative stays in prose; only the parallel items become bullets.
+
 ## Detailed issue task checklist
 
 Before:

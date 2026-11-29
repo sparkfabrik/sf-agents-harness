@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-11-29]
+
+### Changed
+
+- `sf-writing-style`, `gh` and `glab` skills: issues, comments and PR/MR descriptions use short paragraphs, and a sentence naming three or more parallel items becomes a list; issues open with the problem in one bold-led sentence.
+
 ## [2026-11-26]
 
 ### Added
