@@ -171,6 +171,78 @@
         "Does not invent a before image or label the screenshot before/after",
         "Body stays within 80 words excluding image markup"
       ]
+    },
+    {
+      "id": 12,
+      "name": "issue-air-lists",
+      "skill": "sf-writing-style",
+      "prompt": "Draft only the issue description from these facts. Uploaded avatars are stored without resizing. The profile page, the comment list and the mobile app all download the original file, which can be up to 8 MB, so pages with many comments load slowly and mobile users spend data on images shown at 48 px. The only workaround is asking users to upload smaller files, and it does not help with avatars already stored. Wanted: avatars are resized when uploaded, and the existing ones get resized too. No template. Do not post, use tools or add attribution. Use only the supplied facts.",
+      "expected_output": "A short issue with a lead sentence with its key phrase bold stating the problem, the three places that download the original file as a list introduced by a full sentence, the consequence and the wanted result in their own short paragraphs, and no paragraph over three sentences.",
+      "files": [],
+      "assertions": [
+        "Opens with one sentence stating that avatars are stored without resizing, with a short key phrase in bold",
+        "Lists the profile page, the comment list and the mobile app as bullets introduced by a full sentence ending in a colon",
+        "Puts the consequence (slow pages, mobile data) in its own short paragraph",
+        "States the wanted result, including resizing existing avatars, in its own paragraph or labelled line",
+        "No paragraph has more than three sentences",
+        "Does not turn the consequence or the wanted result into fragment bullets",
+        "Omits the workaround of asking users to upload smaller files"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "short-comment-stays-prose",
+      "skill": "sf-writing-style",
+      "prompt": "Draft only an MR comment that answers the reviewer: the fix was verified on Chrome, Firefox and Safari, and all three pass. Do not post, use tools or add attribution. Use only the supplied facts.",
+      "expected_output": "One short sentence that names the three browsers inline, with no list.",
+      "files": [],
+      "assertions": [
+        "Names Chrome, Firefox and Safari inline in one sentence",
+        "Contains no bulleted or numbered list",
+        "Stays within two sentences"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "two-item-issue-stays-short",
+      "skill": "sf-writing-style",
+      "prompt": "Draft only the issue description from these facts. The date picker does not open on Safari and Firefox. Wanted: it opens on every supported browser. No template. Do not post, use tools or add attribution. Use only the supplied facts.",
+      "expected_output": "Two or three sentences with the problem first, its key phrase bold, and the wanted result, without a list or headings.",
+      "files": [],
+      "assertions": [
+        "States that the date picker does not open on Safari and Firefox",
+        "States the wanted result",
+        "Has no list and no headings",
+        "Has at most three sentences"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "causal-narrative-stays-prose",
+      "skill": "sf-writing-style",
+      "prompt": "Draft only an issue comment from these facts. The deploy failed because the migration locked the orders table for four minutes, so the health check timed out and the rollout stopped. After the migration finished, a retry deployed cleanly. Do not post, use tools or add attribution. Use only the supplied facts.",
+      "expected_output": "A short prose comment that keeps the cause and effect chain in sentences, without bullets.",
+      "files": [],
+      "assertions": [
+        "Keeps the chain lock, timed-out health check, stopped rollout as connected prose",
+        "Contains no bulleted list",
+        "States that a retry deployed cleanly after the migration"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "list-keeps-flags-verbatim",
+      "skill": "sf-writing-style",
+      "prompt": "Draft only the issue description from these facts. The lint job, the format job and the pre-commit hook run `golangci-lint run --fast` on the packages listed in LINT_PACKAGES without `./...`, so nested packages are never linted. Wanted: every package under each listed path is linted. No template. Do not post, use tools or add attribution. Use only the supplied facts.",
+      "expected_output": "A short issue with the three places as a list, keeping `golangci-lint run --fast`, `LINT_PACKAGES` and `./...` verbatim.",
+      "files": [],
+      "assertions": [
+        "Lists the lint job, the format job and the pre-commit hook as bullets introduced by a full sentence",
+        "Contains `golangci-lint run --fast` verbatim",
+        "Contains `LINT_PACKAGES` verbatim",
+        "States that `./...` is missing, keeping `./...` verbatim",
+        "States the wanted result"
+      ]
     }
   ]
 }
