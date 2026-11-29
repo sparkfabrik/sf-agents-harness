@@ -284,7 +284,8 @@ Breaking changes append `!` before the colon: `feat(api)!: change response forma
 2. **Draft from the actual diff and the linked issue**: state what changes and, when confirmed, why, using the writing rules above. Include identifiers only for the changed interface or a required user action.
 3. **Push**: `git push -u origin HEAD` if not yet pushed.
 4. **Check and create**: apply the final writing check to the PR description, then run `gh pr create` with all relevant flags.
-5. **Return the PR URL** to the user.
+5. **Assign**: follow [Assign the work to its owner](#assign-the-work-to-its-owner) for the PR and its issue.
+6. **Return the PR URL** to the user.
 
 ### Reviewing and managing PRs
 
@@ -617,6 +618,8 @@ These operations can be proposed when relevant, but require a brief confirmation
 | Change draft status                       | `gh pr ready`, `gh pr ready --undo` |
 | Rerun workflow                            | `gh run rerun`                      |
 | Trigger workflow                          | `gh workflow run`                   |
+
+Assigning the work as described in [Assign the work to its owner](#assign-the-work-to-its-owner) needs no confirmation.
 
 ### Git safety
 
