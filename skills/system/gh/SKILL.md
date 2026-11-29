@@ -152,6 +152,17 @@ Load `sf-writing-style` for additional writing guidance. Before drafting or publ
 
 ---
 
+## Assign the work to its owner
+
+Assign every PR/MR you open to `@me`, the authenticated user, without asking. When the user will work on an issue through that PR/MR, assign the issue to `@me` too: an issue you create for the work, or an existing one the PR/MR addresses. When the issue lives in another repository, target that repository.
+
+- **Someone named.** When the user names who will work on an issue or PR/MR, assign that person instead of `@me`, whether or not you open a PR/MR.
+- **Already assigned.** Leave an issue that has another assignee as it is, and say so in your report.
+- **No PR/MR.** Leave an issue nobody will work on through a PR/MR unassigned, unless the user asks, and remove any assignee its template adds.
+- **Cannot assign.** Skip the assignment and say so when you lack permission to assign in that repository or the authenticated account is a bot.
+
+---
+
 ## Issues
 
 ### Issue title format
@@ -274,7 +285,8 @@ Breaking changes append `!` before the colon: `feat(api)!: change response forma
 2. **Draft from the actual diff and the linked issue**: state what changes and, when confirmed, why, using the writing rules above. Include identifiers only for the changed interface or a required user action.
 3. **Push**: `git push -u origin HEAD` if not yet pushed.
 4. **Check and create**: apply the final writing check to the PR description, then run `gh pr create` with all relevant flags.
-5. **Return the PR URL** to the user.
+5. **Assign**: pass `--assignee` to `gh pr create` and assign its issue, following [Assign the work to its owner](#assign-the-work-to-its-owner).
+6. **Return the PR URL** to the user.
 
 ### Reviewing and managing PRs
 
@@ -560,7 +572,7 @@ All search commands support `--json`, `--jq`, and `--limit` for structured outpu
 
 ## Safety Protocol
 
-**Your default role is read-only.** Do NOT proactively suggest, offer, or execute state-changing operations. Only perform write or mutating operations when the user explicitly asks for them.
+**Your default role is read-only.** Do NOT proactively suggest, offer, or execute state-changing operations. Only perform write or mutating operations when the user explicitly asks for them, except the assignments in [Assign the work to its owner](#assign-the-work-to-its-owner).
 
 ### Tier 1 -- FORBIDDEN (never execute these)
 
@@ -607,6 +619,8 @@ These operations can be proposed when relevant, but require a brief confirmation
 | Change draft status                       | `gh pr ready`, `gh pr ready --undo` |
 | Rerun workflow                            | `gh run rerun`                      |
 | Trigger workflow                          | `gh workflow run`                   |
+
+Assigning the work as described in [Assign the work to its owner](#assign-the-work-to-its-owner) needs no confirmation.
 
 ### Git safety
 

@@ -10,6 +10,7 @@ Changes are grouped by date.
 
 ### Changed
 
+- `gh` and `glab` skills: when the user works on an issue through an agent-opened PR/MR, the agent assigns the issue and the PR/MR to the user, unless the user names someone else or the issue already has an assignee.
 - `sf-writing-style`, `gh` and `glab` skills: issues, comments and PR/MR descriptions use short paragraphs, a sentence packing three or more parallel phrases or clauses becomes a list, and issues open with the problem in one sentence.
 
 ## [2026-11-26]
