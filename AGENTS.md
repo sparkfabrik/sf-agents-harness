@@ -103,6 +103,7 @@ Content with examples, commands, code snippets...
 - Use lowercase file names with hyphens as separators
 - Write in English
 - Keep documentation dry and practical
+- Skills load into every session that triggers them: write the shortest text that keeps the meaning
 - Avoid excessive emojis or AI-slop language
 - Include working examples
 
