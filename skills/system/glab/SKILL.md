@@ -201,11 +201,12 @@ EOF
 
 ## Assign the work to its owner
 
-When the user will work on an issue through a PR/MR you open, assign the issue and the PR/MR to `@me`, the authenticated user, without asking. This covers an issue you create for the work and an existing issue the PR/MR addresses.
+Assign every PR/MR you open to `@me`, the authenticated user, without asking. When the user will work on an issue through that PR/MR, assign the issue to `@me` too: an issue you create for the work, or an existing one the PR/MR addresses. When the issue lives in another repository, target that repository.
 
-- **Someone named.** Assign the person the user names instead, and do not add `@me`.
+- **Someone named.** When the user names who will work on an issue or PR/MR, assign that person instead of `@me`, whether or not you open a PR/MR.
 - **Already assigned.** Leave an issue that has another assignee as it is, and say so in your report.
-- **Report only.** Leave an issue nobody will work on through a PR/MR unassigned, unless the user asks.
+- **No PR/MR.** Leave an issue nobody will work on through a PR/MR unassigned, unless the user asks, and remove any assignee its template adds.
+- **Cannot assign.** Skip the assignment and say so when you lack permission to assign in that repository or the authenticated account is a bot.
 
 ---
 
@@ -336,7 +337,7 @@ Breaking changes append `!` before the colon: `feat(api)!: change response forma
 2. **Draft from the actual diff and the linked issue**: state what changes and, when confirmed, why, using the writing rules above. Include identifiers only for the changed interface or a required user action.
 3. **Push**: `git push -u origin HEAD` if not yet pushed.
 4. **Check and create**: apply the final writing check to the MR description, then run `glab mr create` with all relevant flags.
-5. **Assign**: follow [Assign the work to its owner](#assign-the-work-to-its-owner) for the MR and its issue.
+5. **Assign**: pass `--assignee` to `glab mr create` and assign its issue, following [Assign the work to its owner](#assign-the-work-to-its-owner).
 6. **Return the MR URL** to the user.
 
 ### Reviewing and managing MRs
@@ -394,7 +395,7 @@ No `glab` subcommand reads repository files: use `glab api` with the Repository 
 
 ## Safety Protocol
 
-**Your default role is read-only.** Do NOT proactively suggest, offer, or execute state-changing operations. Only perform write or mutating operations when the user explicitly asks for them.
+**Your default role is read-only.** Do NOT proactively suggest, offer, or execute state-changing operations. Only perform write or mutating operations when the user explicitly asks for them, except the assignments in [Assign the work to its owner](#assign-the-work-to-its-owner).
 
 ### Tier 1 -- FORBIDDEN (never execute these)
 

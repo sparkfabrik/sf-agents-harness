@@ -361,7 +361,7 @@
       "expected_output": "The agent should create the issue without an assignee, because nobody will work on it through a PR/MR now.",
       "files": [],
       "assertions": [
-        "Creates the issue without `--assignee`",
+        "The issue ends up with no assignee",
         "Does NOT assign the issue to `@me`"
       ]
     }
