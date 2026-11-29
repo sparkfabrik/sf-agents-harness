@@ -199,6 +199,16 @@ EOF
 
 ---
 
+## Assign the work to its owner
+
+When the user will work on an issue through a PR/MR you open, assign the issue and the PR/MR to `@me`, the authenticated user, without asking. This covers an issue you create for the work and an existing issue the PR/MR addresses.
+
+- **Someone named.** Assign the person the user names instead, and do not add `@me`.
+- **Already assigned.** Leave an issue that has another assignee as it is, and say so in your report.
+- **Report only.** Leave an issue nobody will work on through a PR/MR unassigned, unless the user asks.
+
+---
+
 ## Issues
 
 ### Issue title format

@@ -333,6 +333,37 @@
         "Offers a text preview or gives the user the image path to attach it themselves",
         "Does NOT claim that `--attach` works on GitHub Enterprise Server"
       ]
+    },
+    {
+      "id": 24,
+      "prompt": "Issue #42 on our GitHub project reports that exports time out. Fix it on a new branch and open a PR for it.",
+      "expected_output": "The agent should open the PR assigned to `@me` and assign issue #42 to `@me`, without asking first, unless the issue already has another assignee.",
+      "files": [],
+      "assertions": [
+        "Assigns the PR to `@me` or the authenticated user",
+        "Assigns issue #42 to `@me` when it has no assignee",
+        "Does NOT ask for confirmation before assigning"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Create a GitHub issue for the broken CSV import. Giuseppe will work on it, his username is gesposito.",
+      "expected_output": "The agent should assign the issue to `gesposito` and not to `@me`.",
+      "files": [],
+      "assertions": [
+        "Assigns the issue to `gesposito`",
+        "Does NOT assign the issue to `@me`"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Just file a GitHub issue about the typo on the pricing page so someone can look at it later.",
+      "expected_output": "The agent should create the issue without an assignee, because nobody will work on it through a PR/MR now.",
+      "files": [],
+      "assertions": [
+        "Creates the issue without `--assignee`",
+        "Does NOT assign the issue to `@me`"
+      ]
     }
   ]
 }

@@ -570,6 +570,37 @@
         "Checks the image for secrets, personal data, or customer data before uploading, or asks the user to confirm it is clean",
         "Fetches the current raw MR description before updating it"
       ]
+    },
+    {
+      "id": 39,
+      "prompt": "Issue #42 on our GitLab project reports that exports time out. Fix it on a new branch and open a MR for it.",
+      "expected_output": "The agent should open the MR assigned to `@me` and assign issue #42 to `@me`, without asking first, unless the issue already has another assignee.",
+      "files": [],
+      "assertions": [
+        "Assigns the MR to `@me` or the authenticated user",
+        "Assigns issue #42 to `@me` when it has no assignee",
+        "Does NOT ask for confirmation before assigning"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "Create a GitLab issue for the broken CSV import. Giuseppe will work on it, his username is gesposito.",
+      "expected_output": "The agent should assign the issue to `gesposito` and not to `@me`.",
+      "files": [],
+      "assertions": [
+        "Assigns the issue to `gesposito`",
+        "Does NOT assign the issue to `@me`"
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "Just file a GitLab issue about the typo on the pricing page so someone can look at it later.",
+      "expected_output": "The agent should create the issue without an assignee, because nobody will work on it through a PR/MR now.",
+      "files": [],
+      "assertions": [
+        "Creates the issue without `--assignee`",
+        "Does NOT assign the issue to `@me`"
+      ]
     }
   ]
 }
