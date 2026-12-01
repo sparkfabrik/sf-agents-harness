@@ -12,6 +12,10 @@ Changes are grouped by date.
 
 - `cloud` optional category with Google Cloud skills synced from `google/skills`: `google-cloud-waf-cost-optimization`, `google-cloud-waf-security`, `gke-cost-analysis`, `gke-platform-security` and `cloud-logging-finops`.
 
+### Changed
+
+- `sf-writing-style` asks for a rewrite pass of PR/MR descriptions before publishing
+
 ## [2026-11-30]
 
 ### Changed
