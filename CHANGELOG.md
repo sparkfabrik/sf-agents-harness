@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-01]
+
+### Added
+
+- `cloud` optional category with Google Cloud skills synced from `google/skills`: `google-cloud-waf-cost-optimization`, `google-cloud-waf-security`, `gke-cost-analysis`, `gke-platform-security` and `cloud-logging-finops`.
+
 ## [2026-11-30]
 
 ### Changed

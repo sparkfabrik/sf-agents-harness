@@ -75,6 +75,21 @@
     },
     "spark-http-proxy": {
       "description": "Local dev reverse proxy: container domains and HTTPS"
+    },
+    "google-cloud-waf-cost-optimization": {
+      "description": "Google Cloud cost reviews (Well-Architected)"
+    },
+    "google-cloud-waf-security": {
+      "description": "Google Cloud security reviews (Well-Architected)"
+    },
+    "gke-cost-analysis": {
+      "description": "GKE cost analysis with billing export queries"
+    },
+    "gke-platform-security": {
+      "description": "GKE platform security hardening"
+    },
+    "cloud-logging-finops": {
+      "description": "Cloud Logging cost audit and report"
     }
   },
   "agents": {}
