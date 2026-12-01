@@ -46,6 +46,9 @@
     "mermaid-diagrams": {
       "description": "Create clear Mermaid diagrams in Markdown docs"
     },
+    "modern-web-guidance": {
+      "description": "Modern HTML, CSS and JS practices with Baseline fallbacks"
+    },
     "playwright-cli": {
       "description": "Browser automation, testing, screenshots, scraping"
     },

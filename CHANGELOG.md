@@ -11,6 +11,7 @@ Changes are grouped by date.
 ### Added
 
 - `cloud` optional category with Google Cloud skills synced from `google/skills`: `google-cloud-waf-cost-optimization`, `google-cloud-waf-security`, `gke-cost-analysis`, `gke-platform-security` and `cloud-logging-finops`.
+- `frontend` optional category with the `modern-web-guidance` upstream skill, which gives agents current HTML, CSS, and client-side JS practices with fallbacks based on Baseline browser support.
 
 ### Changed
 
