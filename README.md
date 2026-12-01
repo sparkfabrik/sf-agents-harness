@@ -47,6 +47,7 @@ Inspired by [github/awesome-copilot](https://github.com/github/awesome-copilot/t
 | **gke-cost-analysis**                  | GKE cost analysis with billing export queries and pricing drivers                                                                                             | `skills/cloud/gke-cost-analysis/`                  |
 | **gke-platform-security**              | GKE platform hardening -- RBAC, Binary Authorization, Shielded Nodes, Secret Manager add-on                                                                   | `skills/cloud/gke-platform-security/`              |
 | **cloud-logging-finops**               | Cloud Logging cost audit from the billing export, with an HTML report                                                                                         | `skills/cloud/cloud-logging-finops/`               |
+| **modern-web-guidance**                | Current HTML, CSS, and client-side JS practices from the Chrome, Edge, Firefox, and MDN teams, with fallbacks based on Baseline support                       | `skills/frontend/modern-web-guidance/`             |
 
 Skills are documents that provide context to Copilot on specific topics. Each skill contains:
 
@@ -93,6 +94,17 @@ enables an API or upgrades a log bucket to Log Analytics.
 ```bash
 ajust sf-harness-category enable cloud
 ```
+
+The `frontend` category holds `modern-web-guidance`, which the Chrome, Edge, Firefox,
+and MDN teams maintain. It runs `npx -y modern-web-guidance@latest` for every search,
+so it needs network access, and it triggers on every HTML, CSS, and client-side JS task.
+Enable it on machines that do frontend work:
+
+```bash
+ajust sf-harness-category enable frontend
+```
+
+The skill's code is licensed under Apache-2.0 and its bundled guides under CC-BY 4.0.
 
 ## Agents
 

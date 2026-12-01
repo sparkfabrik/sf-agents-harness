@@ -106,6 +106,13 @@
       "repo": "google/skills",
       "ref": "main",
       "path": "skills/cloud/cloud-logging-finops"
+    },
+    {
+      "name": "modern-web-guidance",
+      "category": "frontend",
+      "repo": "GoogleChrome/modern-web-guidance",
+      "ref": "main",
+      "path": "skills/modern-web-guidance"
     }
   ]
 }
