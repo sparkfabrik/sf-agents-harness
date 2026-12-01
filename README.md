@@ -48,6 +48,7 @@ Inspired by [github/awesome-copilot](https://github.com/github/awesome-copilot/t
 | **gke-platform-security**              | GKE platform hardening -- RBAC, Binary Authorization, Shielded Nodes, Secret Manager add-on                                                                   | `skills/cloud/gke-platform-security/`              |
 | **cloud-logging-finops**               | Cloud Logging cost audit from the billing export, with an HTML report                                                                                         | `skills/cloud/cloud-logging-finops/`               |
 | **modern-web-guidance**                | Current HTML, CSS, and client-side JS practices from the Chrome, Edge, Firefox, and MDN teams, with fallbacks based on Baseline support                       | `skills/frontend/modern-web-guidance/`             |
+| **herdr-pane-naming**                  | Name Herdr panes as `task · role` and give agents a matching name slug                                                                                        | `skills/herdr/herdr-pane-naming/`                  |
 
 Skills are documents that provide context to Copilot on specific topics. Each skill contains:
 
@@ -105,6 +106,14 @@ ajust sf-harness-category enable frontend
 ```
 
 The skill's code is licensed under Apache-2.0 and its bundled guides under CC-BY 4.0.
+
+The `herdr` category holds `herdr-pane-naming`, which makes agents running in a Herdr
+TUI pane label it as `task · role` and take a matching agent name. It does nothing
+outside Herdr. Enable it on machines that run agents in Herdr:
+
+```bash
+ajust sf-harness-category enable herdr
+```
 
 ## Agents
 

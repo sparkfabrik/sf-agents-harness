@@ -43,6 +43,9 @@
     "glab": {
       "description": "GitLab CLI with short, plain issues, MRs, and comments"
     },
+    "herdr-pane-naming": {
+      "description": "Name Herdr panes and agents after their task and role"
+    },
     "mermaid-diagrams": {
       "description": "Create clear Mermaid diagrams in Markdown docs"
     },
