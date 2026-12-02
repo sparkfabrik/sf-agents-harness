@@ -16,6 +16,10 @@ Changes are grouped by date.
 
 - `drupal-module-development` forbids hand-editing configuration YAML and points to `drupal-config-management`.
 
+### Fixed
+
+- `drupal-cache` skill in the `drupal` category covers cache tags, contexts, max-age, Dynamic Page Cache, BigPipe, lazy builders and HTTP cache debugging. It replaces the nested cache skills, which sparkdock never installed and agents never loaded.
+
 ## [2026-12-01]
 
 ### Added
