@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-02]
+
+### Added
+
+- `drupal-config-management` skill in the `drupal` category: agents change Drupal configuration through the admin UI or Drupal APIs and export it with `drush config:export`, never by writing or editing config YAML.
+
+### Changed
+
+- `drupal-module-development` forbids hand-editing configuration YAML and points to `drupal-config-management`.
+
 ## [2026-12-01]
 
 ### Added
