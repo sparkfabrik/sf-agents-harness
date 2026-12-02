@@ -11,6 +11,7 @@ Changes are grouped by date.
 ### Added
 
 - `drupal-config-management` skill in the `drupal` category: agents change Drupal configuration through the admin UI or Drupal APIs and export it with `drush config:export`, never by writing or editing config YAML.
+- `herdr` optional category with the `herdr-pane-naming` skill, which makes agents in a Herdr pane label it as `task · role` and take a matching agent name.
 
 ### Changed
 
@@ -26,7 +27,6 @@ Changes are grouped by date.
 
 - `cloud` optional category with Google Cloud skills synced from `google/skills`: `google-cloud-waf-cost-optimization`, `google-cloud-waf-security`, `gke-cost-analysis`, `gke-platform-security` and `cloud-logging-finops`.
 - `frontend` optional category with the `modern-web-guidance` upstream skill, which gives agents current HTML, CSS, and client-side JS practices with fallbacks based on Baseline browser support.
-- `herdr` optional category with the `herdr-pane-naming` skill, which makes agents in a Herdr pane label it as `task · role` and take a matching agent name.
 
 ### Changed
 
