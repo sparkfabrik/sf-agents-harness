@@ -169,10 +169,11 @@ A dry run on staging resolved the expected target for all `4` environments, for 
 
 Write the draft to a file, then rewrite it once as an editor who did not write it, and publish the rewrite:
 
-- **Lead.** One or two sentences say what changes.
-- **One idea per bullet.** At most two sentences. A sentence that lists three or more items becomes nested bullets.
-- **Cut.** Internal names, implementation details, and what the diff already shows.
-- **Keep.** The confirmed reason, where to look first, required actions, validation and the preview.
+- **Lead.** One sentence names what the change adds, removes or sets, and its effect. A small change stays that one sentence.
+- **Context in bullets.** Otherwise, short bullets with a bold label, at most two sentences each. Add a bullet only for a fact, such as what happens today or what stays the same.
+- **Validation.** The evidence goes in its own `Validation` line or section after the bullets.
+- **Cut.** File paths, function names, and what the diff already shows, never the change itself.
+- **Keep.** The confirmed reason, where to look first, required actions and the preview.
 
 ## Final check
 
