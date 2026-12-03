@@ -11,6 +11,7 @@ Changes are grouped by date.
 ### Added
 
 - `drupal-config-management` skill in the `drupal` category: agents change Drupal configuration through the admin UI or Drupal APIs and export it with `drush config:export`, never by writing or editing config YAML.
+- `herdr` optional category with the `herdr-pane-naming` skill, which makes agents in a Herdr pane label it as `task · role` and take a matching agent name.
 
 ### Changed
 
