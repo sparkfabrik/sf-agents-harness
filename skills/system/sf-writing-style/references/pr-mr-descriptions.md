@@ -169,9 +169,9 @@ A dry run on staging resolved the expected target for all `4` environments, for 
 
 Write the draft to a file, then rewrite it once as an editor who did not write it, and publish the rewrite:
 
-- **Lead.** One sentence names what the change adds, removes or sets, and its effect.
-- **Context in bullets.** Short bullets with a bold label, only those with a fact, such as what happens today and what stays the same. At most two sentences each.
-- **Validation.** The evidence goes on its own `**Validation:**` line after the bullets.
+- **Lead.** One sentence names what the change adds, removes or sets, and its effect. A small change stays that one sentence.
+- **Context in bullets.** Otherwise, short bullets with a bold label, at most two sentences each. Add a bullet only for a fact, such as what happens today or what stays the same.
+- **Validation.** The evidence goes in its own `Validation` line or section after the bullets.
 - **Cut.** File paths, function names, and what the diff already shows, never the change itself.
 - **Keep.** The confirmed reason, where to look first, required actions and the preview.
 
