@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-03]
+
+### Changed
+
+- The PR/MR rewrite checklist in `sf-writing-style` asks for the change in the lead, labeled context bullets and a separate validation line.
+
 ## [2026-12-02]
 
 ### Added
