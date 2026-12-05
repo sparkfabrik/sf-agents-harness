@@ -161,7 +161,7 @@ Messages, issues, PR/MR descriptions, comments, READMEs, and internal docs follo
 
 When you rewrite a sentence, keep what it says: numbers, dates, names, quotes, links, and hedges ("about", "may", "circa") stay identical.
 
-The `scripts/` directory holds the check that the `sf-docs` plugin runs on its documents. Outside `sf-docs`, do not run it. The patterns above guide the writing, and you judge each sentence in context.
+The `scripts/` directory holds the checks that the `sf-docs` plugin runs on its documents and decks: `style_check.py` on prose, `slot_check.py` on titles, labels, items and bullets. Outside `sf-docs`, do not run them. The patterns above guide the writing, and you judge each sentence in context.
 
 ## Self-check before returning any prose
 
