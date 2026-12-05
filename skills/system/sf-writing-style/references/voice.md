@@ -155,7 +155,20 @@ sicuro e scalabile", "fast, secure and scalable". Keep the items that carry a fa
 drop the filler, or say in a sentence why they matter.
 
 Not tells: bold, a question that asks something real, a short factual sentence, a
-sentence without a verb in a label or a bullet.
+bullet without a verb. A title without a verb is fine only when it carries a fact
+("Presa in carico in 3 ore per le P1"); an abstract fragment is a tell ("Regole
+comuni, decise una volta").
+
+**Titles and labels.** Generators of documents and decks check every title, label,
+item and bullet with `scripts/slot_check.py` and stop the render on these shapes: a
+full stop at the end of a title; a label above the title of a content slide; numbers
+set against each other ("Tre aree, un solo team", "Sei mesi, quattro attività, due
+traguardi"); an antithesis in a title; inflated phrases ("a 360 gradi", "ruolo
+chiave", "si configura come") and talk about the text itself, anywhere. They ask to
+rewrite other two-part fragments, teasers and questions as titles, and titles that
+count the items of their slide. The levels were set on SparkFabrik's own votes. A title states the fact its slide or
+section shows: who or what does something, with the number, name, date or precise
+term that carries it.
 
 ## Banned openers and fillers
 
@@ -246,9 +259,10 @@ writing, never decoration.
   short series of services: the check does not count them. The opening paragraphs and
   any rationale are prose and follow every rule.
 - **Documents.** Every rule applies to the chapters. Callouts and quotes are prose too.
-- **Decks and talks.** A bullet is a fragment and a title states the point; the check
-  reads only the prose (notes, intros, the sentence under a title). A slide title is
-  never a rhetorical question or a "non è X, è Y".
+- **Decks and talks.** A bullet is a fragment and a title states the fact the slide
+  shows, with no full stop and no label above it (labels only on slides that open a
+  part). style_check.py reads the prose (notes, intros, the sentence under a title);
+  slot_check.py reads titles, labels, items and bullets, and the render runs it.
 
 ## What a rewrite never changes
 

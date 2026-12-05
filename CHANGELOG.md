@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-05]
+
+### Added
+
+- `slot_check.py` in `sf-writing-style` checks titles, labels, items and bullets for the shapes of machine-written text (full stop on titles, labels on content slides, two-part aphorisms, antitheses, teasers, inflated phrases) and returns each finding with its rewrite move.
+
+### Changed
+
+- `voice.md` in `sf-writing-style` asks titles to state the fact their slide or section shows and lists the title shapes the generators now stop.
+
 ## [2026-12-03]
 
 ### Changed
