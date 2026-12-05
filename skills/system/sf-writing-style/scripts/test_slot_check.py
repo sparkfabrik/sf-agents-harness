@@ -48,6 +48,12 @@ class BlockedShapes(unittest.TestCase):
         self.assertIn('count_title', rules('title', 'Il codice va in produzione in cinque passaggi'))
         self.assertNotIn('count_title', rules('title', 'La migrazione dura otto settimane dopo tre di analisi'))
 
+    def test_contrast_pair(self):
+        for t in ("Un layer comune per tutta l'azienda, regole proprie per ogni reparto",
+                  'Il connettore è visibile a tutti, i dati solo a chi può già vederli'):
+            self.assertIn('contrast_pair', rules('title', t), t)
+        self.assertNotIn('contrast_pair', rules('title', 'Alle scadenze dei tributi i servizi online si fermano per ore'))
+
     def test_antithesis(self):
         for t in ("L'agente propone, non esegue", 'Si paga a traguardi, non a ore', 'Non un progetto, ma un metodo',
                   'Più che un fornitore, un partner'):

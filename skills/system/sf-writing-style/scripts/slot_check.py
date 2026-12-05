@@ -111,6 +111,10 @@ MOVES = {
                         "Say what happens, with the one number that matters."),
     'count_title': ("Il titolo conta gli elementi della slide («in cinque passaggi»): di' quali sono o che cosa fanno.",
                     "The title counts the items of its slide (\"in five steps\"): say what they are or what they do."),
+    'contrast_pair': ("Due metà messe in contrasto («un layer comune per tutti, regole proprie per ogni reparto»): "
+                      "di' il fatto della slide in una frase sola.",
+                      "Two halves set against each other (\"shared by all, owned by each\"): state the slide's fact in "
+                      "one plain sentence."),
     'colon_titles': ("Troppi titoli con i due punti: tienili solo dove separano davvero un nome e un dato.",
                      "Too many titles with a colon: keep it only where it separates a name and a value."),
 }
@@ -227,6 +231,24 @@ def _count_title(t, lang):
                                                        ITEM_NOUNS.pattern), t, re.I))
 
 
+CONTRAST = {
+    'it': (re.compile(r"\b(?:tutt[iaoe]|comun[ei]|stess[oiae]|unic[oaie]|condivis[oiae])\b", re.I),
+           re.compile(r"\b(?:solo|soltanto|propri[oaie]?|ognun[oa]|ciascun[oa]|ogni|invece|separat[oiae])\b", re.I)),
+    'en': (re.compile(r"\b(?:all|everyone|shared|common|same|one)\b", re.I),
+           re.compile(r"\b(?:only|own|each|every|separate|instead)\b", re.I)),
+}
+
+
+def _contrast_pair(t, lang):
+    """Two comma-separated halves where the first is shared and the second is particular: "comune a tutti, proprie per
+    ogni reparto", "visibile a tutti, i dati solo a chi"."""
+    parts = [p.strip() for p in t.rstrip('.').split(',')]
+    if len(parts) != 2:
+        return False
+    shared, own = CONTRAST['en' if lang == 'en' else 'it']
+    return bool(shared.search(parts[0]) and own.search(parts[1]))
+
+
 def _content_words(text, lang):
     return {w.lower() for w in words(text) if len(w) >= 5 and w.lower() not in STOP[lang]}
 
@@ -280,6 +302,8 @@ def check_slots(slots, lang='it', refs=()):
                 # or a punch word ("ciascuno", "lo stesso", "sempre"); otherwise it is a rewrite, not a stop
                 punchy = len(_numbers(t, lang)) >= 1 or PUNCH.search(t)
                 out.append(_finding('aphorism', 'error' if punchy else 'fix', s, lang))
+            if kind in ('title', 'opener', 'label', 'item') and _contrast_pair(t, lang):
+                out.append(_finding('contrast_pair', 'fix', s, lang))
             if kind in ('title', 'opener', 'label', 'item') and _number_contrast(t, lang):
                 out.append(_finding('number_contrast', 'error', s, lang))
             if kind in ('title', 'opener', 'heading') and (t.rstrip().endswith('?') or TEASER[lang].search(t)):
