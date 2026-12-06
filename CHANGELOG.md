@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-06]
+
+### Changed
+
+- `spark-http-proxy` covers peer routing over NetBird and the `peers` commands (`enable`, `disable`, `login netbird`, `refresh`, `status`), the new one-line `status`, and `upgrade` updating the CLI first.
+
 ## [2026-12-05]
 
 ### Added

@@ -1,6 +1,6 @@
 ---
 name: spark-http-proxy
-description: 'Configure, run, and troubleshoot Spark HTTP Proxy, the Traefik-based local development reverse proxy that gives Docker containers clean domain names (for example myapp.spark.loc) over HTTP and HTTPS. Use this skill whenever the user wants to expose a local container under a domain, edit a docker-compose service to add VIRTUAL_HOST/VIRTUAL_PORT or traefik.* labels, generate trusted local certificates with mkcert, set up .loc/.dev domain resolution, or debug why a container is not reachable through the proxy. Trigger on signals like VIRTUAL_HOST, VIRTUAL_PORT, VIRTUAL_PATH, spark-http-proxy, "http-proxy", *.spark.loc / *.loc / *.dev / .local dev domains, "my app is not routing locally", "expose this container", "localhost port chaos", serving a frontend and its API on one origin or one domain to avoid CORS, mounting an app under a path such as /api, "why is /api not routing locally", mkcert / trusted local HTTPS, configure-dns, tailnet peer routing, tailscale, start-with-tailscale, tailscale-peers, "reachable from my other machine", "same hostname on both machines", or a docker-compose.yml in a local project that should be reachable by name. This is for LOCAL DEVELOPMENT only; it is not for configuring a production Traefik deployment.'
+description: 'Configure, run, and troubleshoot Spark HTTP Proxy, the Traefik-based local development reverse proxy that gives Docker containers clean domain names (for example myapp.spark.loc) over HTTP and HTTPS. Use this skill whenever the user wants to expose a local container under a domain, edit a docker-compose service to add VIRTUAL_HOST/VIRTUAL_PORT or traefik.* labels, generate trusted local certificates with mkcert, set up .loc/.dev domain resolution, or debug why a container is not reachable through the proxy. Trigger on signals like VIRTUAL_HOST, VIRTUAL_PORT, VIRTUAL_PATH, spark-http-proxy, "http-proxy", *.spark.loc / *.loc / *.dev / .local dev domains, "my app is not routing locally", "expose this container", "localhost port chaos", serving a frontend and its API on one origin or one domain to avoid CORS, mounting an app under a path such as /api, "why is /api not routing locally", mkcert / trusted local HTTPS, configure-dns, peer routing, tailscale, netbird, peers enable, peers login netbird, start-with-tailscale, tailscale-peers, "reachable from my other machine", "same hostname on both machines", or a docker-compose.yml in a local project that should be reachable by name. This is for LOCAL DEVELOPMENT only; it is not for configuring a production Traefik deployment.'
 ---
 
 # Spark HTTP Proxy
@@ -175,18 +175,19 @@ the relevant commands. The lifecycle and utility commands:
 | Command                                    | Purpose                                                             |
 | ------------------------------------------ | ------------------------------------------------------------------- |
 | `start` / `start-with-metrics`             | Start the proxy (optionally with Prometheus/Grafana)                |
-| `status`                                   | Show running services and the dashboard URL                         |
+| `status` / `status --verbose`              | One line per part (proxy, DNS, peers); `--verbose` adds containers  |
 | `hosts [describe <hostname>]`              | What is served and from where; `describe` reads one container live  |
 | `restart` / `stop-metrics`                 | Restart the stack / stop only monitoring                            |
-| `start-with-tailscale` / `stop-tailscale`  | Start with, or stop, tailnet peer routing                           |
-| `tailscale-peers [--refresh]`              | Show the last discovery cycle, or run one first                     |
+| `peers enable` / `disable <network>`       | Turn peer routing over `tailscale` or `netbird` on or off           |
+| `peers` / `peers refresh`                  | Show the last discovery cycle, or run one now                       |
+| `peers login netbird`                      | Refresh the saved NetBird devices after adding or removing one      |
 | `certs list` / `certs describe <domain>`   | Installed certificates, or what one covers and whether it is served |
 | `certs generate` / `certs delete <domain>` | Create, or remove, trusted certificates for a domain                |
 | `configure-dns`                            | Wire system DNS to resolve the proxy TLDs                           |
 | `show-config`                              | Print current configuration and file locations                      |
 | `logs [service]`                           | Tail logs (optionally for one service)                              |
 | `dashboard` / `grafana` / `prometheus`     | Open the respective web UI                                          |
-| `upgrade` / `self-update`                  | Update images / update the script and compose files                 |
+| `upgrade` / `self-update`                  | Update the CLI, then the images / update the CLI only               |
 | `clean` / `destroy`                        | Stop + remove volumes / remove everything                           |
 
 Behavior is tuned with env vars, most usefully `HTTP_PROXY_DNS_TLDS` (default
@@ -214,14 +215,14 @@ command fails; the proxy drops the record on its next Docker event.
 
 Directories are shown for containers on this machine only. A hostname served by a
 peer shows the machine and no directory, because local paths are not published
-across the tailnet.
+across machines.
 
 ## Hostnames from another machine
 
 A hostname served on one machine can be reached under the same name from the
-other machines of the same Tailscale account. Off by default, started per
-machine with `start-with-tailscale`, and a local container always wins over a
-peer. See `references/peer-routing.md`.
+user's other machines over Tailscale or NetBird. Off by default, turned on per
+machine with `peers enable <network>` (for NetBird it asks for a browser
+sign-in), and a local container always wins over a peer. See `references/peer-routing.md`.
 
 ## When something does not work
 
