@@ -189,6 +189,13 @@ banned phrase is still banned.
   worth noting that", "Needless to say", "At the end of the day", "In the realm of",
   "Let's dive in", "game-changer", "paradigm shift", the words of the skill's slop
   blacklist.
+- **Inflated significance:** "rappresenta un passo fondamentale", "riveste/gioca un
+  ruolo chiave", "sottolinea l'importanza di", "si inserisce in un contesto più
+  ampio"; "serves as a testament to", "marks a pivotal moment", "plays a key role",
+  "underscores the importance of", "reflects broader trends". Say what the thing
+  does, with its fact. A gerund tacked onto a fact to comment on it ("…, garantendo
+  continuità", "…, ensuring consistency") is the same move: drop it or state the
+  effect as its own sentence.
 - **Outros:** "In conclusione", "In sintesi", "Riassumendo", "In conclusion", "To
   sum up". A text ends on its last fact; a deck or an offer ends on the next step.
 

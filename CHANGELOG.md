@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-07]
+
+### Changed
+
+- `sf-writing-style` lists more patterns of machine-written text from Wikipedia's "Signs of AI writing" guide, with the words it finds overused.
+
 ## [2026-12-06]
 
 ### Changed
