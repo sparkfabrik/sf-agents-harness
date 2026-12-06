@@ -105,6 +105,12 @@ class CalqueTest(unittest.TestCase):
         self.assertEqual([b for b in r['banned'] if b.get('use')], [])
 
 
+class BannedPhraseTest(unittest.TestCase):
+    def test_curly_apostrophe_matches_straight_phrase(self):
+        r = sc.check('---\ntipo: studio\nlang: it\n---\n\nIl report sottolinea l\u2019importanza dei test.\n')
+        self.assertIn("sottolinea l'importanza", [ph for b in r['banned'] for ph in b['phrases']])
+
+
 class TrailerTest(unittest.TestCase):
     def test_reference_and_signature_lines_are_skipped(self):
         for line in (

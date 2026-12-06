@@ -105,8 +105,8 @@ BANNED_EN = [
     "game-changer", "game changer", "paradigm shift", "in conclusion", "to sum up", "delve into", "unlock the power",
     "take it to the next level", "a testament to", "plays a crucial role", "navigate the complexities",
     "marks a pivotal moment", "plays a key role", "plays a pivotal role", "plays a vital role",
-    "underscores the importance", "underscoring the importance", "reflects broader", "rich tapestry",
-    "evolving landscape", "i hope this helps", "let me know if",
+    "underscores the importance", "underscoring the importance", "reflects broader trends", "rich tapestry",
+    "evolving landscape", "i hope this helps",
 ]
 
 # Italian calques of technical terms that Italian engineers say in English (references/glossary.md). Only words that

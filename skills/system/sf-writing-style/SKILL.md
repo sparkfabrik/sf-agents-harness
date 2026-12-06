@@ -53,7 +53,7 @@ Apply this style before sending text through `gh`, `glab`, Slack, an API, an MCP
 
 ## Slop blacklist
 
-Words to replace with plainer ones: delve, leverage (as a verb), utilize, robust, seamless, seamlessly, comprehensive, crucial, pivotal, foster, streamline, showcase, underscore, testament, tapestry, vibrant, intricate, interplay, meticulous, garner, bolster, multifaceted, landscape (figurative), empower, elevate, unlock, supercharge, game-changer, cutting-edge, holistic, synergy. One of these words can be chance; several in one text read generated.
+Words to replace with plainer ones: delve, leverage (as a verb), utilize, robust, seamless, seamlessly, comprehensive, crucial, pivotal, foster, streamline, showcase, underscore, testament, tapestry, vibrant, intricate, interplay, meticulous, garner, bolster, multifaceted, landscape (figurative), empower, elevate, unlock, supercharge, game-changer, cutting-edge, holistic, synergy.
 
 Patterns that make a text read as machine-written, in English and Italian. Each one is fine once in a long text; a draft that leans on them reads generated. Write the alternative instead:
 
@@ -62,13 +62,13 @@ Patterns that make a text read as machine-written, in English and Italian. Each 
 - **Summary outros.** "In conclusion", "Overall", "To summarize", "In sintesi". End on the last fact or the next step.
 - **Closing one-liners.** A short aphorism that ends a paragraph ("Speed is a feature."). Fold it into the previous sentence as a consequence with its fact, or drop it.
 - **Rhetorical bridges.** "Here's the thing", "That's where X comes in", "Ed è proprio qui che", a paragraph that ends on a question. Let the next paragraph open on its own fact.
-- **Antithesis.** "It's not X, it's Y", "not only X but also Y", "Y rather than X", "Non è X, è Y". Say what Y is, directly. Keep the correction of X only when someone actually holds X.
+- **Antithesis.** "It's not X, it's Y", "not only X but also Y", "Y rather than X", "Non è X, è Y". Say what Y is, directly. Keep the correction of X only when someone actually holds X, or when X is today's behavior that the change replaces.
 - **Colon setups.** "The result: …", "One rule: …", "il flusso è semplice: build, deploy e verifica". Write a full sentence with a verb that carries the items. Keep colons before a bulleted or numbered list, a quote, code, and precise figures.
 - **Triads and noun piles.** "fast, reliable, and scalable", "contesto, scelta del modello e sessioni". A list of abstract nouns hides what happens. Keep the items that carry a fact, and say what is done to each.
 - **Enthusiasm markers.** Exclamation points, emoji decoration, "Great question".
 - **Significance claims.** "serves as a testament to", "marks a pivotal moment", "plays a key role", "reflects broader trends", "underscores the importance", "rappresenta un passo fondamentale". Say what the thing does, with its fact.
 - **Trailing "-ing" commentary.** A participle tacked onto a fact to comment on it: ", ensuring consistency", ", highlighting the need for", ", garantendo". Drop it, or state the effect as its own sentence with its evidence.
-- **Avoiding "is" and "has".** "serves as", "acts as", "stands as", "boasts", "features", "offers" where "is" or "has" says the same.
+- **"Serves as" in place of "is".** "serves as", "acts as", "stands as", "boasts", "features", "offers" where "is" or "has" says the same.
 - **Vague authority.** "Experts say", "users report", "several teams" when there is one source or none. Name the source and the count, or leave the claim out.
 - **Disclaimers in place of facts.** "should be treated as X rather than Y", "does not by itself establish", "while details are limited". State what is known and omit the rest.
 - **Procedural assurances.** In PR/MR descriptions, commits and comments: "while preserving", "left unchanged", "avoided", "per review feedback", "follows the guidelines", "all claims verified". Mention what stays the same only when a reader would otherwise expect it to change; show verification as its result.
@@ -121,7 +121,7 @@ Who you are writing for sets the person and the register:
 - Active voice with a concrete subject: "the script builds the image", not "the image is built by the script".
 - Name the thing in backticks: file paths, commands, flags, config keys, environment variables, hostnames and domains, ports, branch names, versions, labels, cloud project and resource names, and exact error strings. A reader then sees at a glance which words are literal values to copy or search for. Keep links, issue and PR/MR references, and people mentions out of backticks, because code formatting stops them from linking.
 - Cut hedges and filler: basically, essentially, simply, just, actually, very, quite.
-- Plain verbs: use, run, build, check, wrote, tried (not utilize, orchestrate, facilitate, authored, attempted).
+- Plain verbs: use, run, build, check, write, try (not utilize, orchestrate, facilitate, author, attempt).
 - Prefer sentences under 20 words. Do not pack several clauses into one sentence to meet a sentence limit.
 - State each fact once. Delete padding rather than redistributing it into headings or bullets.
 - **In Italian, keep the technical terms Italian engineers say in English.** Write "dashboard", "deploy", "repository", "branch", never "cruscotto", "dispiegamento", "archivio", "ramo". Words with an ordinary Italian use stay Italian: "rilascio", "specifica", "aggiornamento". The list is in [references/glossary.md](references/glossary.md).
