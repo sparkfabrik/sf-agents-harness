@@ -95,13 +95,18 @@ BANNED = [
     "la domanda che molti si pongono", "tutto questo si traduce in", "ciò che emerge con chiarezza",
     "è ormai assodato", "non è un caso che", "è interessante notare", "all'avanguardia", "approccio olistico",
     "sinergie", "fare leva su", "a 360 gradi", "in conclusione", "in sintesi", "riassumendo",
-    "partner ideale", "il partner giusto",
+    "partner ideale", "il partner giusto", "rappresenta un passo fondamentale", "riveste un ruolo chiave",
+    "riveste un ruolo fondamentale", "gioca un ruolo chiave", "gioca un ruolo fondamentale", "sottolinea l'importanza",
+    "si inserisce in un contesto più ampio",
 ]
 BANNED_EN = [
     "in today's fast-paced world", "in today's digital world", "in an ever-evolving", "ever-changing landscape",
     "it's worth noting", "it is worth noting", "needless to say", "at the end of the day", "in the realm of",
     "game-changer", "game changer", "paradigm shift", "in conclusion", "to sum up", "delve into", "unlock the power",
     "take it to the next level", "a testament to", "plays a crucial role", "navigate the complexities",
+    "marks a pivotal moment", "plays a key role", "plays a pivotal role", "plays a vital role",
+    "underscores the importance", "underscoring the importance", "reflects broader trends", "rich tapestry",
+    "evolving landscape", "i hope this helps",
 ]
 
 # Italian calques of technical terms that Italian engineers say in English (references/glossary.md). Only words that

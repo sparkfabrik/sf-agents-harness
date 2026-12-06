@@ -744,12 +744,12 @@ def find_phrases(markdown: str, phrases: Iterable[str], *, max_chars: int = 400)
         One hit per paragraph, in document order, with the phrases it holds.
     """
 
-    wanted = [ph for ph in dict.fromkeys((ph or "").strip() for ph in phrases) if ph]
+    wanted = [ph for ph in dict.fromkeys((ph or "").strip().replace("\u2019", "'") for ph in phrases) if ph]
     if not wanted:
         return []
     hits: list[PhraseHit] = []
     for paragraph in extract_prose(markdown):
-        lowered = paragraph.text.lower()
+        lowered = paragraph.text.lower().replace("\u2019", "'")
         present = tuple(ph for ph in wanted if ph.lower() in lowered)
         if not present:
             continue
@@ -757,7 +757,7 @@ def find_phrases(markdown: str, phrases: Iterable[str], *, max_chars: int = 400)
         excerpt = block.strip()[:max_chars]
         for sentence in split_sentences(paragraph.text):
             probe = sentence.strip()
-            if probe and probe in block and any(ph.lower() in probe.lower() for ph in present):
+            if probe and probe in block and any(ph.lower() in probe.lower().replace("\u2019", "'") for ph in present):
                 excerpt = probe[:max_chars]
                 break
         hits.append(PhraseHit(paragraph=paragraph, phrases=present, excerpt=excerpt))

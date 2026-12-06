@@ -5,6 +5,7 @@ These sources inform our rules. They do not prescribe our word limits or a manda
 - [Google Engineering Practices: Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html): Start with a specific summary that stands alone. Include necessary context and update the description when the change evolves.
 - [GitHub: How to write the perfect pull request](https://github.blog/developer-skills/github/how-to-write-the-perfect-pull-request/): Explain the purpose for readers unfamiliar with the task. Identify specific feedback needed when there is a concrete review question.
 - [Nielsen Norman Group: How users read on the web](https://www.nngroup.com/articles/how-users-read-on-the-web/): Help readers scan with meaningful headings, bullets, highlighted keywords and objective language. This is general web reading research, not evidence about PR review speed.
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): Words and constructions that chatbot text overuses, with dated examples. The slop blacklist keeps those that also hurt clarity.
 
 ## Our adaptation
 

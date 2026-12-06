@@ -10,7 +10,7 @@ Before:
 
 After:
 
-> Model vendors are now selected automatically from OpenRouter using the catalogue’s rules. Applying this change publishes a new secret version and disables version 7.
+> Model vendors are now selected automatically from OpenRouter using the catalogue's rules. Applying this change publishes a new secret version and disables version 7.
 
 The secret change remains because it affects deployment. File names and validation counts do not explain the result.
 
