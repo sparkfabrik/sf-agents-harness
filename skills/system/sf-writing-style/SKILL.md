@@ -109,7 +109,7 @@ Who you are writing for sets the person and the register:
 ## Lists and visual structure
 
 - Use a list when the reader needs to compare or follow several items. Cut unnecessary items before choosing a layout.
-- Use **bold lead-ins** when they help scanning. Plain bullets are enough for short feature lists. Two available shapes:
+- Bullets are plain by default. Add **bold lead-ins** only when the items are full sentences a reader scans by name; a list where every item opens with a bold label reads generated. Two available shapes:
   - Label plus period: `- **The script-name contract.** Every generated app exposes ...`
   - Verb: `- **builds** each app's dev image (from its build/Dockerfile)`
 - In issue checklists, including tasks and acceptance criteria, start each detailed item with a short **bold outcome** followed by a period. Use this when the item also explains scope, constraints, or acceptance criteria. Keep simple one-line checklist items plain.
@@ -122,7 +122,7 @@ Who you are writing for sets the person and the register:
 - Name the thing in backticks: file paths, commands, flags, config keys, environment variables, hostnames and domains, ports, branch names, versions, labels, cloud project and resource names, and exact error strings. A reader then sees at a glance which words are literal values to copy or search for. Keep links, issue and PR/MR references, and people mentions out of backticks, because code formatting stops them from linking.
 - Cut hedges and filler: basically, essentially, simply, just, actually, very, quite.
 - Plain verbs: use, run, build, check, write, try (not utilize, orchestrate, facilitate, author, attempt).
-- Prefer sentences under 20 words. Do not pack several clauses into one sentence to meet a sentence limit.
+- Keep most sentences short and let their length follow the content: a run of sentences of the same length reads generated. Do not pack several clauses into one sentence to shorten a text.
 - State each fact once. Delete padding rather than redistributing it into headings or bullets.
 - **In Italian, keep the technical terms Italian engineers say in English.** Write "dashboard", "deploy", "repository", "branch", never "cruscotto", "dispiegamento", "archivio", "ramo". Words with an ordinary Italian use stay Italian: "rilascio", "specifica", "aggiornamento". The list is in [references/glossary.md](references/glossary.md).
 
