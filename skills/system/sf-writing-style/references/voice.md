@@ -245,8 +245,8 @@ writing, never decoration.
   times), the scope boundary, names of systems. A reader who reads only the bold words
   gets the outline. A few words at a time, never a whole sentence. A long section of a
   document with no bold is a defect.
-- **`**Label:** text`** is the house form for descriptive items in documents and
-  slides: `- **Backup giornaliero:** retention di 30 giorni, verifica mensile.` In
+- **`**Label:** text`** is the house form for an item that names a thing and then
+  describes it, in documents and slides; other items stay plain: `- **Backup giornaliero:** retention di 30 giorni, verifica mensile.` In
   running prose, bold stays inside the sentence.
 - **Italics** for a word quoted as a word, a term introduced for the first time, a
   foreign term that is not common in the language of the text, and the one word a

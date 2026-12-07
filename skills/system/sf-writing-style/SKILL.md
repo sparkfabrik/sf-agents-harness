@@ -109,7 +109,7 @@ Who you are writing for sets the person and the register:
 ## Lists and visual structure
 
 - Use a list when the reader needs to compare or follow several items. Cut unnecessary items before choosing a layout.
-- Bullets are plain by default. Add **bold lead-ins** only when the items are full sentences a reader scans by name; a list where every item opens with a bold label reads generated. Two available shapes:
+- Bullets are plain by default. A **bold lead-in** opens a bullet only when the bullet names a thing and then describes it, so the reader scans the list by name; a list where every item opens with a bold label reads generated. Two available shapes:
   - Label plus period: `- **The script-name contract.** Every generated app exposes ...`
   - Verb: `- **builds** each app's dev image (from its build/Dockerfile)`
 - In issue checklists, including tasks and acceptance criteria, start each detailed item with a short **bold outcome** followed by a period. Use this when the item also explains scope, constraints, or acceptance criteria. Keep simple one-line checklist items plain.
