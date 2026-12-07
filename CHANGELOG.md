@@ -10,6 +10,7 @@ Changes are grouped by date.
 
 ### Changed
 
+- `sf-writing-style` keeps bullets plain unless the items need a bold label, and asks for sentences of varied length in place of a 20-word limit.
 - `sf-writing-style` lists more patterns of machine-written text from Wikipedia's "Signs of AI writing" guide, with the words it finds overused.
 
 ## [2026-12-06]
