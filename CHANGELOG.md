@@ -10,6 +10,7 @@ Changes are grouped by date.
 
 ### Changed
 
+- Upstream skill sync: refresh `angular/angular-developer`, `architecture/domain-modeling`, `cloud/cloud-logging-finops`, `cloud/gke-cost-analysis`, `cloud/gke-platform-security`, `cloud/google-cloud-waf-cost-optimization`, `cloud/google-cloud-waf-security`, and `system/grilling` from the declared source repositories.
 - `sf-writing-style`, its PR/MR checklist and its document voice keep bullets plain unless a bullet names a thing and then describes it, and asks for sentences of varied length in place of a 20-word limit.
 - `sf-writing-style` lists more patterns of machine-written text from Wikipedia's "Signs of AI writing" guide, with the words it finds overused.
 
