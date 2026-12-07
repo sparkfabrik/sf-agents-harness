@@ -25,7 +25,7 @@ The description should help a reviewer decide where to focus. It should not narr
 ## Match the shape to the change
 
 - **Small change.** Use one sentence. Add no heading.
-- **Medium change.** Use a lead sentence or short paragraph, followed by two to five bullets when the changes are easier to scan separately. Add a `What changes` heading only when another section follows, such as `Validation` or `Example`. Give a bullet a short bold label only when it is a full sentence that needs a name. Put the sentence on where to look after the bullets.
+- **Medium change.** Use a lead sentence or short paragraph, followed by two to five bullets when the changes are easier to scan separately. Add a `What changes` heading only when another section follows, such as `Validation` or `Example`. Bullets are plain; give one a short bold label only when it names a thing and then describes it. Put the sentence on where to look after the bullets.
 - **Complex or breaking change.** Use a lead paragraph, then `What changes`, then the sentence on where to look when there is one. Add `Breaking changes`, `Rollout`, or `Validation` only when the section has useful content.
 
 There is no hard word limit for complex descriptions. Use the shortest description that preserves the review map. The parent skill's 80-word default applies to uncomplicated changes, not as a reason to omit major scope, migration steps, or validation.
@@ -170,7 +170,7 @@ A dry run on staging resolved the expected target for all `4` environments, for 
 Write the draft to a file, then rewrite it once as an editor who did not write it, and publish the rewrite:
 
 - **Lead.** One sentence names what the change adds, removes or sets, and its effect. A small change stays that one sentence.
-- **Context in bullets.** Otherwise, short bullets with a bold label, at most two sentences each. Add a bullet only for a fact, such as what happens today or what stays the same.
+- **Context in bullets.** Otherwise, short plain bullets, at most two sentences each, with a bold label only when a bullet names a thing and then describes it. Add a bullet only for a fact, such as what happens today or what stays the same.
 - **Validation.** The evidence goes in its own `Validation` line or section after the bullets.
 - **Cut.** File paths, function names, and what the diff already shows, never the change itself.
 - **Keep.** The confirmed reason, where to look first, required actions and the preview.
