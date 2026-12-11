@@ -10,7 +10,7 @@ Changes are grouped by date.
 
 ### Changed
 
-- `glab` tells agents to create an epic issue before its child issues on GitLab without native epics, then link each child and fill the epic's task list.
+- `glab` tells agents to create an epic issue before its child issues on GitLab without native epics.
 
 ## [2026-12-07]
 

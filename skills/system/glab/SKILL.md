@@ -288,19 +288,9 @@ Do NOT invent label names. Only propose labels that actually exist in the projec
 
 **Create an MR directly from an issue**: `glab mr for 42` creates a branch and a linked MR. Note that this command automatically adds a closing reference in the MR description, which will close the issue on merge. Ask the user first if this is the desired behaviour.
 
-### Epics without native epics
+### Epics on GitLab Free
 
-GitLab Free has no epics. Track a goal split into several issues with a parent issue, always created before its children:
-
-1. **Create the epic first.** Title `[EPIC] <goal>`, the `EPIC` label when the project has it, and the project's issue template. State the goal; the task list waits for the children.
-2. **Create each child** with `Part of <epic ref>` in its description, then link it to the epic:
-
-   ```bash
-   glab api -X POST projects/:id/issues/<child_iid>/links \
-     -f target_project_id=<epic_project_id> -f target_issue_iid=<epic_iid> -f link_type=relates_to
-   ```
-
-3. **Fill the epic's task list** with one fully-qualified reference per child, in order, and dependencies as text ("blocks group/project#43").
+Without native epics, an epic is an issue titled `[EPIC] <goal>`. **Create it before its children**, so each child is created with `Part of <epic ref>` and a `relates_to` link (`POST projects/:id/issues/<iid>/links`). Then list the children in the epic's task list.
 
 ---
 
