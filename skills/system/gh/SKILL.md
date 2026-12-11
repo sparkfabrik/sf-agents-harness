@@ -202,6 +202,10 @@ gh issue close 42                                 # close (ask confirmation firs
 gh issue reopen 42
 ```
 
+### Parent issues
+
+For a goal split into several issues, **create the parent first**, then each child with `gh issue create --parent <number>` so it is a sub-issue from the start. Attach an existing issue with `gh issue edit <number> --parent <number>`.
+
 ### Issue template selection
 
 Many GitHub projects define issue templates (stored in `.github/ISSUE_TEMPLATE/`) that encode the team's expected structure -- sections to fill, checklists, labels. Skipping these creates issues that don't match the project's conventions and forces manual cleanup.

@@ -601,6 +601,18 @@
         "The issue ends up with no assignee",
         "Does NOT assign the issue to `@me`"
       ]
+    },
+    {
+      "id": 42,
+      "prompt": "Our GitLab has no epics. Split the 'move CI runners to the private network' goal into an epic with three child issues in group/board: firewall rules, runner sidecar, docs.",
+      "expected_output": "The agent creates the [EPIC] issue first, then each child with 'Part of' the epic and a relates_to link, then fills the epic's task list with the child references.",
+      "files": [],
+      "assertions": [
+        "The epic issue is created before any child issue",
+        "Each child description contains 'Part of' with the epic reference",
+        "Each child is linked to the epic with link_type relates_to",
+        "The epic's task list lists the children with fully-qualified references"
+      ]
     }
   ]
 }

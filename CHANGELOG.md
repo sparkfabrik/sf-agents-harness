@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-11]
+
+### Changed
+
+- `glab` tells agents to create an epic issue before its child issues on GitLab without native epics.
+- `gh` tells agents to create a parent issue first and its children as sub-issues with `--parent`.
+
 ## [2026-12-07]
 
 ### Changed

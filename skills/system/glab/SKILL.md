@@ -288,6 +288,10 @@ Do NOT invent label names. Only propose labels that actually exist in the projec
 
 **Create an MR directly from an issue**: `glab mr for 42` creates a branch and a linked MR. Note that this command automatically adds a closing reference in the MR description, which will close the issue on merge. Ask the user first if this is the desired behaviour.
 
+### Epics on GitLab Free
+
+Without native epics, an epic is an issue titled `[EPIC] <goal>`. **Create it before its children**, so each child is created with `Part of <epic ref>` and a `relates_to` link (`POST projects/:id/issues/<iid>/links`). Then list the children in the epic's task list.
+
 ---
 
 ## Merge Requests
