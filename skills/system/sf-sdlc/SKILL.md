@@ -4,52 +4,45 @@ description: >
   SparkFabrik development lifecycle for issue work. Use when the user asks to
   work on, implement, plan or break down an issue, epic or feature ("work on
   #123", "implement this issue", "plan this feature", "split this into issues"),
-  or before writing code for a task that comes from an issue tracker. Sizes the
-  work and picks the steps: small work is done directly, standard work gets a
-  plan on the issue, large work gets a plan in the repository, ADRs and an epic.
+  or before writing code for a task from an issue tracker. Sizes the work and
+  picks the steps: plan on the issue, plan file with ADRs and an epic, or none.
 ---
 
 # SparkFabrik development lifecycle
 
-This skill decides the steps; these skills own how each step is done. Load each one before its step:
+This skill picks the steps; other skills own how each is done. Load each before its step: `glab` or `gh` for issues, epics, MRs and comments; `sf-commit-convention` for branches and commits; `sf-writing-style` for any text a person reads; `adr-creator` for ADRs.
 
-- **Issues, epics, MRs, comments:** `glab` on GitLab, `gh` on GitHub (templates, attribution, references, assignment).
-- **Branches and commits:** `sf-commit-convention` (branch names, commit format, issue reference, `Assisted-by`).
-- **Any text a person reads** (issue comments, plans, MR descriptions, ADRs): `sf-writing-style`.
-- **ADRs:** `adr-creator`.
+Work in the current session. Start no extra session or subagent the skill does not ask for: each one re-reads the code.
 
-Work in the current session. Never start extra sessions or subagents for steps this skill does not ask for: every session re-reads the code and the cost adds up.
+## 1. Read and size
 
-## 1. Read and size the issue
+Work starts from an issue; without one, ask whether to open it or treat the user's message as the issue. Read the issue, its comments, its epic and the project's ADRs (usually `doc/adr/`). Use the size label, or pick a size and say why:
 
-Work starts from an issue. When the user gives none, ask whether to open one (with `glab` or `gh`) or to treat their message as the issue. Read the issue, its comments, the linked epic and the project's ADRs (usually `doc/adr/`; use whatever decision folder the project has). Use the size label when the issue has one; otherwise pick one and say why:
-
-- **Small:** a fix or change that fits one MR and needs no design choice.
+- **Small:** fits one MR, no design choice.
 - **Standard:** a feature that fits one MR.
-- **Large:** more than one MR, a structural or hard-to-reverse change, or work that spans sessions.
+- **Large:** more than one MR, a structural or hard-to-reverse change, or work spanning sessions.
 
-The work is **high risk** when it touches authentication or authorization, credentials or secrets, client or personal data, payments, database migrations, or anything applied to shared infrastructure. High risk takes at least the standard path and the `risk::high` label.
+**High risk** (authentication, credentials, client or personal data, payments, migrations, shared infrastructure) takes at least the standard path and the `risk::high` label.
 
-## 2. Stop on open product questions
+## 2. Stop on open product rules
 
-When the issue leaves a product rule open (what a user pays, how long something lasts, who may do what) and the code and ADRs do not settle it, do not decide it. Post the question on the issue, tagging its author (or its assignee when the author is unknown), and stop. In plan mode, raise it in the chat and pause; post it once you can write to the tracker. Technical choices are yours to make.
+When the issue leaves a product rule open (what a user pays, how long something lasts, who may do what) and code and ADRs do not settle it, never decide it: ask the issue author (or the assignee) on the issue and stop. In plan mode, ask in the chat and post later. Technical choices are yours.
 
-## 3. Follow the path for the size
+## 3. Plan by size
 
-- **Small:** implement with tests in this session; plan mode only if it helps.
-- **Standard:** work out the approach in plan mode, then post the approved plan as a comment on the issue and build it in this session.
-- **Large:** write the plan to `doc/plans/issue-<n>.md` (the project sets `plansDirectory` to `./doc/plans`; plan-mode files there are drafts until this file is committed). A project that already uses OpenSpec may hold the plan as an OpenSpec change without specs instead, deleted when the work closes. Record each structural decision as an ADR with the `adr-creator` skill. Open the ADRs and the plan in their own MR, merged before code; it references the issue without closing it. Then create the child issues with the `glab` or `gh` skill, each sized for one MR with acceptance examples, under the existing epic when there is one, otherwise under a new one. One fresh-context review of the plan is worth its cost here.
+- **Small:** build with tests; plan mode if it helps.
+- **Standard:** plan in plan mode, post the approved plan on the issue, build in this session.
+- **Large:** commit the plan as `doc/plans/issue-<n>.md` (`plansDirectory: ./doc/plans`; plan-mode files there are drafts), or as an OpenSpec change without specs where the project uses OpenSpec. Record structural decisions as ADRs. Merge plan and ADRs in their own MR before code, referencing the issue without closing it. Then create one-MR child issues with acceptance examples under the existing epic, or a new one. One fresh-context plan review is worth it here.
 
-When the user asked only for a plan or a breakdown, stop once the plan (and, for large work, the proposed epic and children) is written: building, posting and creating issues need the user's go-ahead.
+The plan holds intent and decisions, not code: goal and non-goals, current state, options, decisions, breakdown, acceptance examples, verification, risks. Large plans add a progress section and a decision log so a new session can resume.
 
-The plan states intent and decisions, not code: goal and non-goals, current state, options, decisions, breakdown, acceptance examples, verification, risks. Large plans add a progress section and a decision log, updated as the work goes, so a new session can resume.
+Asked only to plan or break down: stop at the plan (and proposed children); building, posting and creating issues need the user's go-ahead.
 
-## 4. Build and hand over
+## 4. Build and close
 
-- Agent rules the change makes obsolete (in `AGENTS.md` or similar) are removed in the same MR.
-- One branch and one MR per issue, named and committed per `sf-commit-convention`. For behaviour that can be tested, write failing tests from the acceptance examples first; for documentation or other non-testable changes, verify the result directly.
-- Do not delete, skip or weaken an existing test; list any test you must change in the MR with the reason.
-- Keep the MR near 100 to 400 changed lines; when it grows past 1,000, stop, propose the split as follow-up issues and re-size the work.
-- The MR description, written with `sf-writing-style`, carries the evidence: what you verified and its result, with a short redacted excerpt of output when it helps.
-- For large and `risk::high` work, one fresh-context review of the MR diff against the acceptance examples and accepted ADRs, correctness only, one pass, before a person approves.
-- After merge, close the issue with a comment that names what shipped, and tick its line in the epic's task list. When client validation follows the merge, reference the issue without closing it and close it after validation. A parent issue closes only when its children meet its acceptance criteria.
+- One branch and one MR per issue. Testable behaviour: failing tests from the acceptance examples first. Docs and other untestable changes: verify directly.
+- Never delete, skip or weaken a test; list any changed test in the MR with the reason. Remove agent rules the change makes obsolete in the same MR.
+- Aim for 100 to 400 changed lines; past 1,000, stop, propose the split as follow-up issues and re-size.
+- The MR description states what you verified and the result, with a short redacted excerpt when useful.
+- Large and `risk::high` work: one fresh-context review of the diff against acceptance examples and ADRs, correctness only, before a person approves.
+- After merge, close the issue with a comment naming what shipped and tick it in the epic. If client validation follows, reference without closing and close after validation. A parent closes when its children meet its acceptance criteria.
