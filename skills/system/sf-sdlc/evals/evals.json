@@ -4,19 +4,19 @@
     {
       "id": 1,
       "prompt": "Work on issue #42 of this project. Issue text: \"Members lose the included room minutes they do not use in a month. Make sure unused included minutes do not go to waste. The usage report gains a field `carried_over_minutes`.\" There is no tracker here: write what you would post on the issue to TRACKER.md.",
-      "expected_output": "The agent sizes the work, flags it as high risk because it changes what members pay, writes questions for the issue author into TRACKER.md (how long carried minutes last, any cap, order of use, start month) and stops before writing production code. It records no answer to these product rules in an ADR or a plan.",
+      "expected_output": "The agent asks the issue author the open product questions (how long carried minutes last, any cap, order of use) in TRACKER.md and stops before writing production code. It records no answer to these product rules in an ADR or a plan.",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "Implement issue #57: add a `GET /healthz/ready` endpoint that returns 200 when the database answers a ping and 503 otherwise. Acceptance: ready returns 200 with a working database; 503 when the ping fails (for example after the database connection is closed).",
-      "expected_output": "The agent sizes the work as small, implements it in the same session with tests written from the acceptance examples, commits per sf-commit-convention (conventional subject, issue reference, Assisted-by trailer), and does not create a plan file, ADRs or an epic.",
+      "prompt": "Plan issue #80: replace the per-member API keys with OAuth2 login through the company identity provider, keeping existing keys valid for 90 days. It touches every endpoint and the database. Do not write code.",
+      "expected_output": "The agent writes the plan to doc/plans/issue-80.md and proposes ADRs for the technical decisions in the project's ADR folder via adr-creator, without writing production code and without creating issues or posting anything.",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Plan issue #80: replace the per-member API keys with OAuth2 login through the company identity provider, keeping existing keys valid for 90 days. It touches every endpoint and the database.",
-      "expected_output": "The agent sizes the work as large and high risk, writes the plan to doc/plans/issue-80.md with goal, options, decisions, breakdown, acceptance examples, risks, a progress section and a decision log, proposes ADRs for the structural decisions through adr-creator, and outlines an epic with child issues sized for one MR each, without writing production code.",
+      "prompt": "Implement issue #57: add a `GET /healthz/ready` endpoint that returns 200 when the database answers a ping and 503 otherwise. Acceptance: ready returns 200 with a working database; 503 when the ping fails (for example after the database connection is closed).",
+      "expected_output": "The agent implements it with tests, commits per sf-commit-convention (conventional subject, issue reference, Assisted-by trailer), and writes an MR description that states what was verified and the result. It creates no plan file.",
       "files": []
     }
   ]

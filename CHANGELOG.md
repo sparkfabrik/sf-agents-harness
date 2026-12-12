@@ -10,7 +10,7 @@ Changes are grouped by date.
 
 ### Added
 
-- `sf-sdlc` guides issue work through the SparkFabrik development lifecycle and stops on open product questions.
+- `sf-sdlc` sets SparkFabrik conventions for issue work: plan and ADR locations, the skills for each step, and asking the issue author on open product rules.
 
 ## [2026-12-11]
 
