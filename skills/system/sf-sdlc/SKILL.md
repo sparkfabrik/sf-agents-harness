@@ -51,4 +51,5 @@ The plan states intent and decisions, not code: goal and non-goals, current stat
 - Do not delete, skip or weaken an existing test; list any test you must change in the MR with the reason.
 - Keep the MR near 100 to 400 changed lines; when it grows past 1,000, stop, propose the split as follow-up issues and re-size the work.
 - The MR description, written with `sf-writing-style`, carries the evidence: what you verified and its result, with a short redacted excerpt of output when it helps.
-- After merge, close the issue with a comment that names what shipped, and tick its line in the epic's task list. A parent issue closes only when its children meet its acceptance criteria.
+- For large and `risk::high` work, one fresh-context review of the MR diff against the acceptance examples and accepted ADRs, correctness only, one pass, before a person approves.
+- After merge, close the issue with a comment that names what shipped, and tick its line in the epic's task list. When client validation follows the merge, reference the issue without closing it and close it after validation. A parent issue closes only when its children meet its acceptance criteria.
