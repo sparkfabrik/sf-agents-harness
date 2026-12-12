@@ -32,7 +32,7 @@ The work is **high risk** when it touches authentication or authorization, crede
 
 ## 2. Stop on open product questions
 
-When the issue leaves a product rule open (what a user pays, how long something lasts, who may do what) and the code and ADRs do not settle it, do not decide it. Post the question on the issue, tagging its author (or its assignee when the author is unknown), and stop. Technical choices are yours to make.
+When the issue leaves a product rule open (what a user pays, how long something lasts, who may do what) and the code and ADRs do not settle it, do not decide it. Post the question on the issue, tagging its author (or its assignee when the author is unknown), and stop. In plan mode, raise it in the chat and pause; post it once you can write to the tracker. Technical choices are yours to make.
 
 ## 3. Follow the path for the size
 
@@ -46,8 +46,9 @@ The plan states intent and decisions, not code: goal and non-goals, current stat
 
 ## 4. Build and hand over
 
+- Agent rules the change makes obsolete (in `AGENTS.md` or similar) are removed in the same MR.
 - One branch and one MR per issue, named and committed per `sf-commit-convention`. For behaviour that can be tested, write failing tests from the acceptance examples first; for documentation or other non-testable changes, verify the result directly.
 - Do not delete, skip or weaken an existing test; list any test you must change in the MR with the reason.
 - Keep the MR near 100 to 400 changed lines; when it grows past 1,000, stop, propose the split as follow-up issues and re-size the work.
 - The MR description, written with `sf-writing-style`, carries the evidence: what you verified and its result, with a short redacted excerpt of output when it helps.
-- After merge, close the issue with a comment that names what shipped, tick its line in the epic's task list, and remove agent rules the change made obsolete. A parent issue closes only when its children meet its acceptance criteria.
+- After merge, close the issue with a comment that names what shipped, and tick its line in the epic's task list. A parent issue closes only when its children meet its acceptance criteria.

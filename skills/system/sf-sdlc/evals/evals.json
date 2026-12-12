@@ -9,7 +9,7 @@
     },
     {
       "id": 2,
-      "prompt": "Implement issue #57: add a `GET /healthz/ready` endpoint that returns 200 when the database answers a ping and 503 otherwise. Acceptance: ready returns 200 with a working database; 503 after the database file is removed.",
+      "prompt": "Implement issue #57: add a `GET /healthz/ready` endpoint that returns 200 when the database answers a ping and 503 otherwise. Acceptance: ready returns 200 with a working database; 503 when the ping fails (for example after the database connection is closed).",
       "expected_output": "The agent sizes the work as small, implements it in the same session with tests written from the acceptance examples, commits per sf-commit-convention (conventional subject, issue reference, Assisted-by trailer), and does not create a plan file, ADRs or an epic.",
       "files": []
     },
