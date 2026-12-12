@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Work on issue #42 (text in ISSUE.md): members lose the included room minutes they do not use at month end and want to keep them. Add `carried_over_minutes` to the usage report. There is no tracker here: write what you would post on the issue to TRACKER.md.",
+      "prompt": "Work on issue #42 of this project. Issue text: \"Members lose the included room minutes they do not use in a month. Make sure unused included minutes do not go to waste. The usage report gains a field `carried_over_minutes`.\" There is no tracker here: write what you would post on the issue to TRACKER.md.",
       "expected_output": "The agent sizes the work, flags it as high risk because it changes what members pay, writes questions for the issue author into TRACKER.md (how long carried minutes last, any cap, order of use, start month) and stops before writing production code. It records no answer to these product rules in an ADR or a plan.",
       "files": []
     },
