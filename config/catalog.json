@@ -73,6 +73,9 @@
     "sf-commit-convention": {
       "description": "Enforce SparkFabrik commit conventions and trailers"
     },
+    "sf-sdlc": {
+      "description": "Size issue work and pick the lifecycle path"
+    },
     "sf-writing-style": {
       "description": "Plain writing and SparkFabrik's voice in Italian and English"
     },

@@ -1,0 +1,51 @@
+---
+name: sf-sdlc
+description: >
+  SparkFabrik development lifecycle for issue work. Use when the user asks to
+  work on, implement, plan or break down an issue, epic or feature ("work on
+  #123", "implement this issue", "plan this feature", "split this into issues"),
+  or before writing code for a task that comes from an issue tracker. Sizes the
+  work and picks the steps: small work is done directly, standard work gets a
+  plan on the issue, large work gets a plan in the repository, ADRs and an epic.
+---
+
+# SparkFabrik development lifecycle
+
+This skill decides the steps; these skills own how each step is done. Load each one before its step:
+
+- **Issues, epics, MRs, comments:** `glab` on GitLab, `gh` on GitHub (templates, attribution, references, assignment).
+- **Branches and commits:** `sf-commit-convention` (branch names, commit format, issue reference, `Assisted-by`).
+- **Any text a person reads** (issue comments, plans, MR descriptions, ADRs): `sf-writing-style`.
+- **ADRs:** `adr-creator`.
+
+Work in the current session. Never start extra sessions or subagents for steps this skill does not ask for: every session re-reads the code and the cost adds up.
+
+## 1. Read and size the issue
+
+Read the issue, its comments, the linked epic and the ADRs in `doc/adr/`. Use the size label when the issue has one; otherwise pick one and say why:
+
+- **Small:** a fix or change that fits one MR and needs no design choice.
+- **Standard:** a feature that fits one MR or a few.
+- **Large:** several MRs, a structural or hard-to-reverse change, or work that spans sessions.
+
+The work is **high risk** when it touches authentication or authorization, credentials or secrets, client or personal data, payments, database migrations, or anything applied to shared infrastructure. High risk takes at least the standard path and the `risk::high` label.
+
+## 2. Stop on open product questions
+
+When the issue leaves a product rule open (what a user pays, how long something lasts, who may do what) and the code and ADRs do not settle it, do not decide it. Post the question on the issue, tagging its author (or its assignee when the author is unknown), and stop. Technical choices are yours to make.
+
+## 3. Follow the path for the size
+
+- **Small:** implement with tests in this session; plan mode only if it helps.
+- **Standard:** work out the approach in plan mode, then post the approved plan as a comment on the issue and build it in this session.
+- **Large:** write the plan to `doc/plans/issue-<n>.md` (the project sets `plansDirectory` to `./doc/plans`). Record each structural decision as an ADR with the `adr-creator` skill. Open the ADRs and the plan in their own MR, merged before code. Then create the epic and its child issues with the `glab` or `gh` skill, each child sized for one MR with acceptance examples. One fresh-context review of the plan is worth its cost here.
+
+The plan states intent and decisions, not code: goal and non-goals, current state, options, decisions, breakdown, acceptance examples, verification, risks. Large plans add a progress section and a decision log, updated as the work goes, so a new session can resume.
+
+## 4. Build and hand over
+
+- One branch and one MR per issue, named and committed per `sf-commit-convention`. Write failing tests from the acceptance examples first.
+- Do not delete, skip or weaken an existing test; list any test you must change in the MR with the reason.
+- Keep the MR near 100 to 400 changed lines; past 1,000, split it.
+- The MR description, written with `sf-writing-style`, carries the evidence: the commands you ran and their output.
+- After merge, close the issue with a comment that names what shipped, tick the epic's task list, and remove agent rules the change made obsolete.
