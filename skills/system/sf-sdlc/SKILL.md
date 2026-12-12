@@ -38,7 +38,7 @@ When the issue leaves a product rule open (what a user pays, how long something 
 
 - **Small:** implement with tests in this session; plan mode only if it helps.
 - **Standard:** work out the approach in plan mode, then post the approved plan as a comment on the issue and build it in this session.
-- **Large:** write the plan to `doc/plans/issue-<n>.md` (the project sets `plansDirectory` to `./doc/plans`). Record each structural decision as an ADR with the `adr-creator` skill. Open the ADRs and the plan in their own MR, merged before code; it references the issue without closing it. Then create the child issues with the `glab` or `gh` skill, each sized for one MR with acceptance examples, under the existing epic when there is one, otherwise under a new one. One fresh-context review of the plan is worth its cost here.
+- **Large:** write the plan to `doc/plans/issue-<n>.md` (the project sets `plansDirectory` to `./doc/plans`; plan-mode files there are drafts until this file is committed). A project that already uses OpenSpec may hold the plan as an OpenSpec change without specs instead, deleted when the work closes. Record each structural decision as an ADR with the `adr-creator` skill. Open the ADRs and the plan in their own MR, merged before code; it references the issue without closing it. Then create the child issues with the `glab` or `gh` skill, each sized for one MR with acceptance examples, under the existing epic when there is one, otherwise under a new one. One fresh-context review of the plan is worth its cost here.
 
 When the user asked only for a plan or a breakdown, stop once the plan (and, for large work, the proposed epic and children) is written: building, posting and creating issues need the user's go-ahead.
 
