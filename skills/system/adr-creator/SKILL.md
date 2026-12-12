@@ -39,7 +39,7 @@ part of the decision.
 3. **Capture the decision** — what was decided and why
 4. **Check for superseded ADRs** — does this replace a previous decision?
 5. **Explore consequences** — positive, negative, and neutral outcomes
-6. **Confirm status** — proposed, accepted, deprecated, or superseded
+6. **Set the status**: accepted for a new record; its merge request is the proposal
 7. **Create the file** — using `adr-tools` or manually
 8. **Refresh the ADR index** — keep the project's ADR table of contents current
 
@@ -288,18 +288,14 @@ how-to. Keep the first kind, move the second kind out and link to it.
 
 ## Step 6: Confirm status
 
-Ask the user:
+Write a new record as **Accepted**. The merge request that adds it is the proposal: while it is open the record is not on the main branch, and once it merges the decision is in force, so nobody has to remember to change the status after the review. A decision the team has not agreed on stays in the merge request or the issue, not in a merged record.
 
-> What's the status of this decision?
+Use the other statuses only on existing records:
 
-Offer these options:
+- **Deprecated**: the decision is being phased out
+- **Superseded**: replaced by another decision (see Step 4)
 
-- **Proposed** — stakeholders haven't agreed yet
-- **Accepted** — the team has agreed and will proceed
-- **Deprecated** — the decision is being phased out (rare for new ADRs)
-- **Superseded** — replaced by another decision (rare for new ADRs)
-
-For most new ADRs, the answer will be Proposed or Accepted.
+A record that still says Proposed on the main branch predates this rule: offer to change it to Accepted when you touch it.
 
 ## Step 7: Write the ADR
 

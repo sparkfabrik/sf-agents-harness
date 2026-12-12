@@ -33,7 +33,7 @@ Use this checklist after drafting an ADR to validate it before finalizing. The c
 
 ## Meta
 
-- [ ] Status is set correctly (`Proposed` for new ADRs)
+- [ ] Status is set correctly (`Accepted` for new ADRs; the merge request is the proposal)
 - [ ] Date is set
 - [ ] Title includes the ADR number: `# N. Title`
 - [ ] Title describes the decision, not the problem
