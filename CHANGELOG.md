@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-14]
+
+### Changed
+
+- Upstream skill sync: refresh `angular/angular-developer`, `cloud/cloud-logging-finops`, `cloud/gke-platform-security`, `cloud/google-cloud-waf-cost-optimization`, `frontend/modern-web-guidance`, `security/security-audit`, `system/grilling`, and `system/playwright-cli` from the declared source repositories.
+
 ## [2026-12-12]
 
 ### Changed
