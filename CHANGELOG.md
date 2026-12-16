@@ -8,6 +8,10 @@ Changes are grouped by date.
 
 ## [2026-12-18]
 
+### Added
+
+- `archify` skill in the optional `architecture` category: validated interactive diagrams, one-page explainers, and story videos as standalone HTML, synced from [tt-a1i/archify](https://github.com/tt-a1i/archify).
+
 ### Changed
 
 - `sf-commit-convention` limits the commit subject to 60 characters and asks to wrap body lines at 72, matching GrumPHP's default commit message check.

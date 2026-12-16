@@ -113,6 +113,13 @@
       "repo": "GoogleChrome/modern-web-guidance",
       "ref": "main",
       "path": "skills/modern-web-guidance"
+    },
+    {
+      "name": "archify",
+      "category": "architecture",
+      "repo": "tt-a1i/archify",
+      "ref": "main",
+      "path": "archify"
     }
   ]
 }
