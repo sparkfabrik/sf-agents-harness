@@ -10,7 +10,7 @@ Changes are grouped by date.
 
 ### Changed
 
-- `sf-writing-style`, `glab` and `gh`: say to read the PR/MR description and platform references in full, with the Read tool in Claude Code and with shell commands that name the file in Codex, which is what the sparkdock writing guard checks before a PR or MR is published.
+- `sf-writing-style`: say to read the PR/MR description and platform references in full, with the Read tool in Claude Code.
 
 ## [2026-12-14]
 

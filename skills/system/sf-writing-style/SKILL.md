@@ -11,7 +11,7 @@ Rules for every human-facing prose artifact the agent writes: READMEs, docs, onb
 
 Apply these rules whenever you draft or send a title, description, comment, review, changelog, or release note, including through the API. These rules take priority over the general document formatting below.
 
-Before drafting, rewriting, or publishing a PR/MR description, read [references/pr-mr-descriptions.md](references/pr-mr-descriptions.md) in full and apply it: in Claude Code with the Read tool, without offset or limit; in Codex, which has no Read tool, with shell commands that name the file, in ranges short enough to come back uncut, until every line has come back. Its scale and coverage rules override the default length guidance below for complex, cross-cutting, or breaking changes.
+Before drafting, rewriting, or publishing a PR/MR description, read [references/pr-mr-descriptions.md](references/pr-mr-descriptions.md) in full (in Claude Code, with the Read tool, without offset or limit) and apply it. Its scale and coverage rules override the default length guidance below for complex, cross-cutting, or breaking changes.
 
 Before writing text that GitHub, GitLab, or Slack will render, read [references/platforms.md](references/platforms.md) in full, the same way. Each platform renders Markdown, references, and tables differently.
 
