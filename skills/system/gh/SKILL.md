@@ -148,7 +148,7 @@ Apply [Write short, plain text](#write-short-plain-text) before every write. Con
 
 **Use the full path for cross-project references.** When you reference an issue or pull request that lives in a _different_ repository than the one you are writing in, use the full `owner/repo#123` form rather than a bare `#123`. A bare `#123` (or a short form) only resolves within the same repository and will not render as a link from another repository. Apply this in prose and in footers alike (`Closes:`, `Refs:`). For example, to reference the platform-team board from a code repository, write `sparkfabrik-innovation-team/board#4379`, never a bare `board#4379` or `#4379`. Within the same repository, a bare `#123` is correct and renders as a link.
 
-Load `sf-writing-style` for additional writing guidance. Before drafting or publishing a PR description, read the PR/MR description and platform references required by that skill in full with the Read tool, then apply them. The rules above still apply when `sf-writing-style` is unavailable. Never use em or en dashes outside quotations or code.
+Load `sf-writing-style` for additional writing guidance. Before drafting or publishing a PR description, read the PR/MR description and platform references required by that skill in full, as that skill says (the Read tool in Claude Code, shell commands that name the file in Codex), then apply them. The rules above still apply when `sf-writing-style` is unavailable. Never use em or en dashes outside quotations or code.
 
 ---
 
