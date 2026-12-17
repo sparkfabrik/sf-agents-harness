@@ -35,7 +35,7 @@ Example of a feature with several visible parts (copy the layout, not these fact
 
 The lead sentence names the feature; the bullets name its parts. The description remains short without becoming a bare paragraph.
 
-Load `sf-writing-style` for additional writing guidance. Before drafting or publishing an MR description, read and apply the PR/MR description reference required by that skill. The rules above still apply when `sf-writing-style` is unavailable.
+Load `sf-writing-style` for additional writing guidance. Before drafting or publishing an MR description, read the PR/MR description and platform references required by that skill in full with the Read tool, then apply them. The rules above still apply when `sf-writing-style` is unavailable.
 
 ## Before you start
 

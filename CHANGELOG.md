@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-17]
+
+### Changed
+
+- `sf-writing-style`, `glab` and `gh`: say to read the PR/MR description and platform references in full with the Read tool, which is what the sparkdock writing guard checks before a PR or MR is published.
+
 ## [2026-12-14]
 
 ### Changed
