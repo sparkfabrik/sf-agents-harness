@@ -10,7 +10,7 @@ Changes are grouped by date.
 
 ### Changed
 
-- `drupal-php-standards` opens with the QA failures agents hit most, with a wrong and a right example for each, and names every task GrumPHP runs, Rector and twigcsfixer included.
+- `drupal-php-standards` opens with its checklist, led by the QA failures agents hit most, covers Twig templates, Rector and PHPUnit tests, and names every task GrumPHP runs.
 
 ## [2026-12-17]
 
