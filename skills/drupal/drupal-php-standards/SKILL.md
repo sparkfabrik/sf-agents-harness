@@ -12,18 +12,142 @@ description: >
 
 # Writing QA-Compliant PHP for Drupal 11
 
-This project runs four PHP quality tools via GrumPHP with **zero tolerance** — a single
-violation from any tool blocks the commit. This skill ensures you write code that passes
-all four checks on the first attempt.
+GrumPHP runs the project's QA with **zero tolerance**: a single violation from any
+task blocks the commit. This skill ensures your code passes on the first attempt.
 
-The four tools and what they care about:
+Four tools check PHP code:
 
 | Tool        | Focus                                | Level                                                        |
-|-------------|--------------------------------------|--------------------------------------------------------------|
+| ----------- | ------------------------------------ | ------------------------------------------------------------ |
 | **PHPCS**   | Code style and formatting            | Drupal + PreviousNextDrupal + SparkFabrikCS + DrupalPractice |
 | **PHPStan** | Static type analysis                 | Level 8 (strictest) with `phpstan-strict-rules`              |
 | **PHPMD**   | Code complexity and design           | All rulesets except cleancode                                |
 | **CSpell**  | Spelling in identifiers and comments | en-US + Italian dictionary                                   |
+
+GrumPHP also runs twigcsfixer on Twig templates in custom modules and themes,
+Rector where the project sets `convention.rector.enabled: true`, and yamllint,
+phplint, composer, `git_blacklist` and `git_commit_message`.
+
+## The failures agents hit most
+
+Agents fail their first QA run on these rules more than on any other. Check
+each one before every commit.
+
+1. **Two capitals in a row in a method name.** PHPCS
+   `Drupal.NamingConventions.ValidFunctionName`: "Public method name ... is not
+   in lowerCamel format". It covers every method, test methods included. A
+   one-letter word or an acronym puts two capitals side by side.
+
+   ```php
+   // Wrong: "AS" and "URL".
+   public function testASkippedOrderKeepsItsStatus(): void {}
+   public function getAPIURL(): string {}
+
+   // Right.
+   public function testSkippedOrderKeepsItsStatus(): void {}
+   public function getApiUrl(): string {}
+   ```
+
+   Fix: drop or rephrase the one-letter word, and write acronyms as words.
+
+2. **A private helper above a public method.** All public methods come before
+   protected and private ones. Full order in
+   [Class Structure Ordering](#class-structure-ordering).
+
+3. **More than 12 public methods in one class, `test*` methods included.**
+   PHPMD `TooManyPublicMethods` skips only `get*`, `set*` and `is*` methods, so
+   a kernel test class with 13 tests fails.
+
+   ```php
+   // Wrong: the 13th test method fails PHPMD.
+   final class OrderExportTest extends KernelTestBase {}
+
+   // Right: shared setUp() and helpers in an abstract base class.
+   abstract class OrderExportTestBase extends KernelTestBase {}
+
+   #[RunTestsInSeparateProcesses]
+   final class OrderExportCreateTest extends OrderExportTestBase {}
+
+   #[RunTestsInSeparateProcesses]
+   final class OrderExportUpdateTest extends OrderExportTestBase {}
+   ```
+
+   Fix: plan the base class and the split before writing the 13th test.
+
+4. **A check that the PHPDoc type already settles.** PHPStan treats PHPDoc
+   types as certain, so a redundant check fails with "... will always evaluate
+   to true" or "Casting to int something that's already int.", plus a tip about
+   `treatPhpDocTypesAsCertain`.
+
+   ```php
+   /**
+    * @phpstan-param array{id: int, label: string} $row
+    */
+   public function import(array $row): void {
+     // Wrong: both checks are redundant.
+     if (\is_numeric($row['id'])) {
+       $this->save((int) $row['id']);
+     }
+
+     // Right.
+     $this->save($row['id']);
+   }
+   ```
+
+   Fix: remove the check, or correct the PHPDoc if the value can really be
+   another type. Leave the PHPStan config as it is. See entry 13 of
+   `references/phpstan-common-errors.md`.
+
+5. **Twig `include` tag, or `=` before a named argument.** twigcsfixer:
+   "Include function must be used instead of include tag." and "Named
+   arguments should be declared with the separator ":"."
+
+   ```twig
+   {# Wrong. #}
+   {% include '@my_module/progress-bar.html.twig' with {percent: percent} only %}
+   {{ include('@my_module/progress-bar.html.twig', {percent: percent}, with_context = false) }}
+
+   {# Right. #}
+   {{ include('@my_module/progress-bar.html.twig', {percent: percent}, with_context: false) }}
+   ```
+
+   Fix: use the `include()` function and `name: value`. The separator rule
+   fires only on Twig 3.12 or later, the first version that parses `:`.
+
+6. **A kernel or functional test class without
+   `#[RunTestsInSeparateProcesses]`.** Rector's drupal-rector rule
+   `PhpUnitAddRunTestsInSeparateProcessesAttributeRector` asks for it on every
+   concrete `KernelTestBase` or `BrowserTestBase` subclass, from Drupal 11.4,
+   where Rector is enabled. Unit tests and abstract base classes are skipped.
+
+   ```php
+   use Drupal\KernelTests\KernelTestBase;
+   use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+
+   // Wrong.
+   final class OrderExportCreateTest extends KernelTestBase {}
+
+   // Right.
+   #[RunTestsInSeparateProcesses]
+   final class OrderExportCreateTest extends KernelTestBase {}
+   ```
+
+   Fix: add the attribute to every new concrete kernel and functional test.
+
+7. **A new word missing from the project dictionary.** CSpell flags external
+   field names, product names and abbreviations in comments, identifiers and
+   strings.
+
+   ```php
+   // Wrong, unless "extref" is in the dictionary.
+   // Copies the extref field into the node.
+
+   // Right.
+   // Copies the external reference field into the node.
+   ```
+
+   Fix: add the word to `src/drupal/project-dictionary.txt` in the same
+   commit, or rephrase. See [CSpell](#cspell).
 
 ## File Boilerplate
 
@@ -187,6 +311,7 @@ Enforced by `SlevomatCodingStandard.TypeHints.ReturnTypeHint`.
 ## Documentation Rules
 
 The project **disables** most mandatory docblock rules. You do NOT need:
+
 - Class docblocks (`Drupal.Commenting.ClassComment.Missing` is off)
 - Function docblocks (`Drupal.Commenting.FunctionComment.Missing` is off)
 - File docblocks (`Drupal.Commenting.FileComment.Missing` is off)
@@ -230,6 +355,7 @@ This tells PHPStan the precise types without conflicting with the parent's
 docblock.
 
 This is critical for:
+
 - Plugin constructors extending `PluginBase`, `ProcessPluginBase`, etc.
 - `create()` factory methods from `ContainerFactoryPluginInterface`
 - `getDerivativeDefinitions()` from `DeriverInterface`
@@ -493,7 +619,7 @@ except `cleancode`, with some customized thresholds.
 ### Complexity Limits
 
 | Metric                   | Limit         | What it means                      |
-|--------------------------|---------------|------------------------------------|
+| ------------------------ | ------------- | ---------------------------------- |
 | Cyclomatic complexity    | 10 (default)  | Max branches/conditions per method |
 | NPath complexity         | 200 (default) | Max execution paths per method     |
 | Too many fields          | 18            | Max properties per class           |
@@ -524,7 +650,7 @@ private function buildResult(array $data): mixed {
 ### Naming Rules
 
 | Rule                     | Constraint                                                                        |
-|--------------------------|-----------------------------------------------------------------------------------|
+| ------------------------ | --------------------------------------------------------------------------------- |
 | Short method name        | Minimum 2 characters                                                              |
 | Long class name          | Maximum 60 characters (subtracting Controller/Service/Interface/Manager suffixes) |
 | Short/Long variable name | **Not enforced** (excluded)                                                       |
@@ -543,8 +669,10 @@ private function buildResult(array $data): mixed {
 
 ## CSpell
 
-CSpell checks spelling in identifiers, comments, and string literals.
-Minimum word length is 4 characters. Language is en-US with Italian dictionary.
+CSpell checks spelling in identifiers, comments, and string literals of
+`.php`, `.module`, `.inc`, `.install` and `.theme` files, outside `tests/`
+directories. Minimum word length is 4 characters. Language is en-US with
+Italian dictionary.
 
 ### Handling Unknown Words
 
@@ -553,9 +681,11 @@ CSpell would flag, add it to the project dictionary:
 
 **File:** `src/drupal/project-dictionary.txt`
 
-Add one word per line. Keep it alphabetically sorted.
+Add one word per line. Keep it alphabetically sorted. Add it in the commit that
+introduces the word.
 
 Common categories of words to add:
+
 - Drupal contrib module names (`metatag`, `pathauto`, `linkit`)
 - External service names and acronyms
 - Domain-specific Italian terms
@@ -612,6 +742,7 @@ final readonly class NodeHooks {
 ```
 
 Key points:
+
 - `final readonly class` when no mutable state
 - Constructor promotion with `private readonly`
 - One blank line before `return`
