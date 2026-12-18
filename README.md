@@ -74,6 +74,10 @@ diagrams, and design interviews with documentation:
 ajust sf-harness-category enable architecture
 ```
 
+The category weighs about 26 MB, almost all of it `archify`, which needs
+Node.js. Its bundled TypeScript compiler, about 10 MB, is an accepted exception
+to the 5 MB per-file guideline for bundled assets.
+
 The `operations` category holds `postmortem-writing`. Enable it for incident
 reviews:
 
