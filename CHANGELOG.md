@@ -14,6 +14,7 @@ Changes are grouped by date.
 
 ### Changed
 
+- `sf-writing-style`: Slack messages open with the AI attribution header, and agents send only to a channel or person the user named, otherwise draft.
 - `sf-commit-convention` limits the commit subject to 60 characters and asks to wrap body lines at 72, matching GrumPHP's default commit message check.
 - `sf-commit-convention` counts trailers in the 72-character body width: a longer reference becomes `#N` for a same-project issue, otherwise the agent warns the user.
 - The sync test on pull requests fails when a skill pinned to a release differs from that release.
