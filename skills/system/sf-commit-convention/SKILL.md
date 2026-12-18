@@ -60,7 +60,9 @@ is enforced, so match it. For hook rejection, custom formats, and caching detail
 - Types: `feat`, `fix`, `chore`, `test`, `docs`, `refactor`, `style`, `perf`, `ci`, `build`, `revert`
 - Scope: optional but recommended; the component or area changed
 - Description: lowercase, imperative mood, no trailing period
-- Subject length: keep the whole subject line under 72 characters, and aim for 50. Longer subjects are truncated with `…` in GitHub and GitLab commit lists. Move detail into the commit body, never the subject.
+- Subject length: keep the whole subject line at most 60 characters, and aim for 50. GrumPHP's `git_commit_message` task rejects longer subjects by default, and GitHub and GitLab commit lists truncate them with `…`. Move detail into the commit body, never the subject.
+- Body width: wrap every body line at 72 characters. Git does not wrap a `-m` argument, so a paragraph passed as one long line fails GrumPHP's default check; put the line breaks inside the string.
+- Trailers: `Refs:`, `Closes:` and `Assisted-by:` lines stay on one line, even past 72 characters. Never wrap a trailer.
 - No AI-slop writing tells: in the subject or body, do not use the em dash (—) or en dash (–) as a sentence connector; rewrite with a period, comma, colon, or parentheses. Write like a human engineer, not a generated summary.
 
 ## Legacy Format (transitional)
@@ -73,6 +75,7 @@ refs #<issue-number>: <description>
 - Lowercase description, imperative mood
 - Validated by git hooks in projects still using it; cross-project references not supported
 - The issue reference is part of the subject; no separate footer needed
+- Same subject length and body width limits as conventional commits
 
 ## Issue References
 

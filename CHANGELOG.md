@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-18]
+
+### Changed
+
+- `sf-commit-convention` limits the commit subject to 60 characters and asks to wrap body lines at 72, matching GrumPHP's default commit message check.
+
 ## [2026-12-17]
 
 ### Changed
