@@ -34,6 +34,13 @@ jobs:
       - name: Validate catalog against schema
         run: npx ajv-cli validate -s config/catalog.schema.json -d config/catalog.json --spec=draft2020
 
+      - name: Check that skills pinned to a release match it
+        run: |
+          jq -r '.skills[] | select((.ref // "main") | test("^v?[0-9]+(\\.[0-9]+)+$")) | .name' config/upstream-skills.json |
+            while read -r name; do
+              ./scripts/sync-skill.sh "$name" --check
+            done
+
       - name: Verify upstream repos are reachable and skill paths exist
         run: ./scripts/sync-skill.sh --all
 
