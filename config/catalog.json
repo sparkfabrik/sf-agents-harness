@@ -10,6 +10,9 @@
     "agentic-security-audit": {
       "description": "Audit AI agent configs for OWASP agentic risks"
     },
+    "archify": {
+      "description": "Interactive HTML diagrams, explainers and story videos"
+    },
     "auto-format-doc": {
       "description": "Auto-format files with external formatters (Just)"
     },

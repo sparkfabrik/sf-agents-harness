@@ -113,6 +113,16 @@
       "repo": "GoogleChrome/modern-web-guidance",
       "ref": "main",
       "path": "skills/modern-web-guidance"
+    },
+    {
+      "name": "archify",
+      "category": "architecture",
+      "repo": "tt-a1i/archify",
+      "ref": "v3.3.5",
+      "path": "archify",
+      "frontmatter_overrides": {
+        "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline and waterfall diagrams as standalone interactive HTML, from requirements, Mermaid or repository evidence. Use when the user asks to visualize a system, API calls, a pipeline, a schema, a history or timings, to investigate repository architecture, coupling or refactoring scope with Code Analysis, or for a one-page explainer. Not for dashboards."
+      }
     }
   ]
 }
