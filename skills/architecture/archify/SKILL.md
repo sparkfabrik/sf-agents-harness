@@ -161,7 +161,7 @@ For an explainer, the reply must read well without opening the page: the conclus
 For an `offer` reply, end with a single sentence in the user's language, for example “Ask for an Explainer to get an offline, shareable page with the conclusion first, interactive diagrams and panels, or set `[archify explainer: proactive]` for automatic pages on complex answers or `[archify explainer: on-demand]` to silence offers.”
 ## Updates: this section overrides Update awareness
 
-The SparkFabrik harness manages this copy and syncs it from upstream every week. Never update the skill in place and never offer to: a local change stops later syncs from reaching this copy.
+The SparkFabrik harness manages this copy and pins it to an upstream release. Never update the skill in place and never offer to: a local change stops later syncs from reaching this copy.
 
 Prefix every `node` command of this skill with `ARCHIFY_UPDATE_CHECK_DISABLED=1`, not only `finalize` and `deliver`: commands such as `code-analysis` and `preview` start `deliver` as a child process, which checks for updates unless it inherits the variable. If the user asks for a newer version, tell them to run `sjust sf-harness-sync` (macOS) or `ajust sf-harness-sync` (Linux).
 

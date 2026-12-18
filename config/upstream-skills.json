@@ -118,7 +118,7 @@
       "name": "archify",
       "category": "architecture",
       "repo": "tt-a1i/archify",
-      "ref": "main",
+      "ref": "v3.3.5",
       "path": "archify"
     }
   ]

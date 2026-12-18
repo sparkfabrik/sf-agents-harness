@@ -10,7 +10,7 @@ Changes are grouped by date.
 
 ### Added
 
-- `archify` skill in the optional `architecture` category: validated interactive diagrams, one-page explainers, and story videos as standalone HTML, synced from [tt-a1i/archify](https://github.com/tt-a1i/archify).
+- `archify` skill in the optional `architecture` category: validated interactive diagrams, one-page explainers, and story videos as standalone HTML, synced from release `v3.3.5` of [tt-a1i/archify](https://github.com/tt-a1i/archify).
 
 ### Changed
 
