@@ -18,6 +18,7 @@ principles; this file has the full error messages and detailed fixes.
 10. [@SuppressWarnings has invalid value](#10-suppresswarnings-has-invalid-value)
 11. [Return type static vs concrete class](#11-return-type-static-vs-concrete-class)
 12. [@phpstan-param for inherited methods](#12-phpstan-param-for-inherited-methods)
+13. [Check always true, or cast to the same type](#13-check-always-true-or-cast-to-the-same-type)
 
 ---
 
@@ -176,6 +177,7 @@ comparison (`==`). The strict rules require explicit `true`.
 ```
 
 Same requirement applies to:
+
 - `\array_search($needle, $haystack, true)`
 - `\array_keys($array, $search_value, true)` (when using the search parameter)
 - `\base64_decode($string, true)`
@@ -355,6 +357,7 @@ because the dot is unexpected syntax. Wrap it in double quotes:
 ```
 
 This applies to all PHPMD suppression annotations:
+
 - `@SuppressWarnings("PHPMD.CyclomaticComplexity")`
 - `@SuppressWarnings("PHPMD.NPathComplexity")`
 - `@SuppressWarnings("PHPMD.ExcessiveMethodLength")`
@@ -455,3 +458,48 @@ public function transform(
 
 Use `@phpstan-param` whenever the method comes from a parent class in Drupal
 core or contrib. For methods you define yourself, regular `@param` is fine.
+
+---
+
+## 13. Check always true, or cast to the same type
+
+**Error:** `Call to function is_numeric() with int will always evaluate to true.`
+
+**Error:** `Casting to int something that's already int.`
+
+Both come with a tip about `treatPhpDocTypesAsCertain`. PHPStan treats PHPDoc
+types as certain by default, and the project config keeps that default. A
+check or cast that the PHPDoc type already settles is dead code.
+
+```php
+/**
+ * @phpstan-param array{id: int, label: string} $row
+ */
+public function import(array $row): void {
+  // Error: the PHPDoc says $row['id'] is an int.
+  if (\is_numeric($row['id'])) {
+    $this->save((int) $row['id']);
+  }
+
+  // Fix: trust the type.
+  $this->save($row['id']);
+}
+```
+
+If the value can really be another type (for example a string from an external
+API), correct the PHPDoc and keep the check:
+
+```php
+/**
+ * @phpstan-param array{id: int|string, label: string} $row
+ */
+public function import(array $row): void {
+  if (!\is_numeric($row['id'])) {
+    throw new \InvalidArgumentException('The row ID is not numeric.');
+  }
+  $this->save((int) $row['id']);
+}
+```
+
+Fix the code or the PHPDoc. Leave `treatPhpDocTypesAsCertain` in the PHPStan
+config as it is.

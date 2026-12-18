@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-18]
+
+### Changed
+
+- `drupal-php-standards` opens with its checklist, led by the QA failures agents hit most, covers Twig templates, Rector and PHPUnit tests, and names every task GrumPHP runs.
+
 ## [2026-12-17]
 
 ### Changed

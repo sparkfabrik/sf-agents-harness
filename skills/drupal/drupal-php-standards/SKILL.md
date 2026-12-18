@@ -1,29 +1,58 @@
 ---
 name: drupal-php-standards
-description: >
-  Write PHP code that passes all QA checks (PHPCS, PHPStan level 8, PHPMD, CSpell) on the first try.
-  This project enforces strict coding standards via GrumPHP with zero-tolerance thresholds.
-  Use this skill whenever you are writing or modifying PHP code in a Drupal module, theme, or
-  any .php/.module/.install/.inc/.theme file. Even for small changes — a one-line hook, a new
-  service method, a migration plugin — always apply these rules. The goal is to never trigger a
-  QA failure at commit time. If you are *fixing* existing QA failures after the fact, use the
-  drupal-qa skill instead; this skill is about getting it right from the start.
+description: 'QA rules Drupal code must pass on the first commit: PHPCS, PHPStan level 8, PHPMD, CSpell, Rector and twigcsfixer, run by GrumPHP. Use when writing or changing Drupal PHP code, Twig templates, or PHPUnit tests (kernel, functional, unit), even for a one-line change. To fix QA failures that already exist, use drupal-qa.'
 ---
 
-# Writing QA-Compliant PHP for Drupal 11
+# Writing QA-Compliant Drupal Code
 
-This project runs four PHP quality tools via GrumPHP with **zero tolerance** — a single
-violation from any tool blocks the commit. This skill ensures you write code that passes
-all four checks on the first attempt.
+GrumPHP runs the project's QA with **zero tolerance**: a single violation from any
+task blocks the commit. This skill ensures your code passes on the first attempt.
 
-The four tools and what they care about:
+Four tools check PHP code:
 
 | Tool        | Focus                                | Level                                                        |
-|-------------|--------------------------------------|--------------------------------------------------------------|
+| ----------- | ------------------------------------ | ------------------------------------------------------------ |
 | **PHPCS**   | Code style and formatting            | Drupal + PreviousNextDrupal + SparkFabrikCS + DrupalPractice |
 | **PHPStan** | Static type analysis                 | Level 8 (strictest) with `phpstan-strict-rules`              |
 | **PHPMD**   | Code complexity and design           | All rulesets except cleancode                                |
 | **CSpell**  | Spelling in identifiers and comments | en-US + Italian dictionary                                   |
+
+GrumPHP also runs twigcsfixer on Twig templates in custom modules and themes,
+Rector where the project sets `convention.rector.enabled: true`, and yamllint,
+phplint, composer, `git_blacklist` and `git_commit_message`.
+
+## Checklist
+
+Check every item before each commit. The first seven cause most failed first
+QA runs.
+
+1. Method names are lowerCamel with no two capitals in a row, test methods included: drop one-letter words and write acronyms as words (`testFailedLoginStopsSync`, `getApiUrl`)
+2. Public methods come before protected and private ones: see [Class Structure Ordering](#class-structure-ordering)
+3. At most 12 public methods per class besides `get*`, `set*` and `is*`, test methods included: see [Complexity Limits](#complexity-limits)
+4. Checks and casts stay out when the PHPDoc type already guarantees them: see entry 13 of `references/phpstan-common-errors.md`
+5. Twig templates use the `include()` function with `name: value` arguments: see [Twig Templates](#twig-templates)
+6. Concrete kernel and functional test classes carry `#[RunTestsInSeparateProcesses]`: see [Rector](#rector)
+7. New words go into `src/drupal/project-dictionary.txt` in the same commit: see [CSpell](#cspell)
+8. `declare(strict_types=1);` at the top
+9. `use` statements sorted alphabetically
+10. Global functions prefixed with `\`: `\count()`, `\array_map()`
+11. Trailing commas on multi-line calls, declarations, and arrays
+12. Blank line before `return` and `continue`
+13. Return type hints on every method
+14. `@phpstan-param` / `@phpstan-return` for overridden methods
+15. `final` on classes not designed for extension
+16. `assert()` for type narrowing
+17. Method complexity under 10: extract helpers
+18. Debug statements removed: see [Blacklisted Debug Statements](#blacklisted-debug-statements)
+19. `static` keyword on closures that don't use `$this`
+20. Null-safe operator `?->` where applicable
+21. Explicit comparisons (`=== NULL`, `=== ''`, `=== []`) in place of `empty()`
+22. Boolean `if` conditions: compare explicitly (`$value !== NULL`)
+23. `\in_array($v, $arr, TRUE)`: strict `TRUE` as third parameter
+24. `??` or a full ternary with an explicit condition in place of `?:`
+25. Array params typed, `array<array-key, mixed>` at minimum
+26. `@SuppressWarnings("PHPMD.X")` with double quotes
+27. Constructor params forwarded to `parent::__construct()` stay unpromoted
 
 ## File Boilerplate
 
@@ -187,6 +216,7 @@ Enforced by `SlevomatCodingStandard.TypeHints.ReturnTypeHint`.
 ## Documentation Rules
 
 The project **disables** most mandatory docblock rules. You do NOT need:
+
 - Class docblocks (`Drupal.Commenting.ClassComment.Missing` is off)
 - Function docblocks (`Drupal.Commenting.FunctionComment.Missing` is off)
 - File docblocks (`Drupal.Commenting.FileComment.Missing` is off)
@@ -230,6 +260,7 @@ This tells PHPStan the precise types without conflicting with the parent's
 docblock.
 
 This is critical for:
+
 - Plugin constructors extending `PluginBase`, `ProcessPluginBase`, etc.
 - `create()` factory methods from `ContainerFactoryPluginInterface`
 - `getDerivativeDefinitions()` from `DeriverInterface`
@@ -412,22 +443,6 @@ $name = $input ?? 'default';
 $name = ($input !== '' && $input !== NULL) ? $input : 'default';
 ```
 
-### Contravariance and Covariance
-
-PHPStan enforces the Liskov Substitution Principle:
-
-- **Parameters are contravariant**: a child class method can accept a broader
-  type than the parent, but never a narrower one. If the parent takes `Animal`,
-  the child cannot restrict to `Mammal`.
-- **Return types are covariant**: a child class method can return a narrower
-  type than the parent, but never a broader one. If the parent returns `Book`,
-  the child cannot widen to `Product`.
-
-In practice this most often appears with Drupal plugin base classes where the
-parent uses `array` and you want `array<string, mixed>`. Fix it with
-`@phpstan-param` using the parent's broader type (see "Parameter Contravariance"
-above).
-
 ### Parent Constructor Calls
 
 When extending a class, the child constructor must call `parent::__construct()`.
@@ -478,10 +493,9 @@ dot as unexpected syntax and reports `phpDoc.parseError`:
 
 ### Common PHPStan Errors Reference
 
-For a comprehensive catalog of PHPStan level 8 + strict rules errors with
-detailed examples and fixes, see `references/phpstan-common-errors.md`.
-Consult that reference when you encounter a specific PHPStan error you're
-unsure how to fix.
+`references/phpstan-common-errors.md` lists the frequent level 8 and strict
+rules errors with their messages and fixes. Open it when a PHPStan error is
+unclear.
 
 ---
 
@@ -493,7 +507,7 @@ except `cleancode`, with some customized thresholds.
 ### Complexity Limits
 
 | Metric                   | Limit         | What it means                      |
-|--------------------------|---------------|------------------------------------|
+| ------------------------ | ------------- | ---------------------------------- |
 | Cyclomatic complexity    | 10 (default)  | Max branches/conditions per method |
 | NPath complexity         | 200 (default) | Max execution paths per method     |
 | Too many fields          | 18            | Max properties per class           |
@@ -501,35 +515,19 @@ except `cleancode`, with some customized thresholds.
 | Coupling between objects | 20            | Max unique classes referenced      |
 | Number of children       | 25            | Max classes extending this one     |
 
-When a method's complexity exceeds the limit, **refactor** — don't suppress.
-Extract private helper methods, use early returns, apply guard clauses:
+When a method exceeds a complexity limit, refactor it: extract private helper
+methods, return early, add guard clauses.
 
-```php
-// Instead of one method with CC=15:
-public function transform($value, MigrateExecutableInterface $migrate_executable, Row $row, string $destination_property): mixed {
-    $data = $this->extractData($row);
-
-    return $this->buildResult($data);
-}
-
-private function extractData(Row $row): array {
-    // focused extraction logic
-}
-
-private function buildResult(array $data): mixed {
-    // focused building logic
-}
-```
+Test methods count as public methods, so a test class reaches the limit at its
+13th `test*` method. Plan the split before writing it: `setUp()` and shared
+helpers in an abstract base class, the tests in several concrete classes.
 
 ### Naming Rules
 
-| Rule                     | Constraint                                                                        |
-|--------------------------|-----------------------------------------------------------------------------------|
-| Short method name        | Minimum 2 characters                                                              |
-| Long class name          | Maximum 60 characters (subtracting Controller/Service/Interface/Manager suffixes) |
-| Short/Long variable name | **Not enforced** (excluded)                                                       |
-| CamelCase parameters     | **Not enforced** (excluded — Drupal uses snake_case parameters)                   |
-| CamelCase variables      | **Not enforced** (excluded)                                                       |
+Method names need at least 2 characters. Class names have at most 60, not
+counting a `Controller`, `Service`, `Interface` or `Manager` suffix. Variable
+and parameter names have no length or camelCase rule, so Drupal's snake_case
+parameters pass.
 
 ### Unused Code
 
@@ -543,27 +541,50 @@ private function buildResult(array $data): mixed {
 
 ## CSpell
 
-CSpell checks spelling in identifiers, comments, and string literals.
-Minimum word length is 4 characters. Language is en-US with Italian dictionary.
+CSpell checks spelling in identifiers, comments, and string literals of
+`.php`, `.module`, `.inc`, `.install` and `.theme` files, outside `tests/`
+directories. Minimum word length is 4 characters. Language is en-US with
+Italian dictionary.
 
 ### Handling Unknown Words
 
-When you introduce a new technical term, acronym, or domain-specific word that
-CSpell would flag, add it to the project dictionary:
+Add every new word CSpell would flag (contrib module names, external field and
+product names, acronyms, Italian domain terms) to
+`src/drupal/project-dictionary.txt`, one per line, alphabetically sorted, in
+the commit that introduces it. The Firestarter dictionary already holds a few
+platform words, such as `drush`, `behat` and `langcode`.
 
-**File:** `src/drupal/project-dictionary.txt`
+---
 
-Add one word per line. Keep it alphabetically sorted.
+## Twig Templates
 
-Common categories of words to add:
-- Drupal contrib module names (`metatag`, `pathauto`, `linkit`)
-- External service names and acronyms
-- Domain-specific Italian terms
-- API endpoint names and technical jargon
+GrumPHP runs twigcsfixer, with its default standard, on templates in custom
+modules and themes. Include a template with the `include()` function and write
+named arguments as `name: value` (Twig 3.12 and later):
 
-The firestarter platform dictionary already includes: `behat`, `cex`, `cim`,
-`drush`, `firestarter`, `langcode`, `metatag`, `oembed`, `renderable`,
-`sparkfabrik`, `yamls`, and a few others.
+```twig
+{{ include('@my_module/progress-bar.html.twig', {percent: percent}, with_context: false) }}
+```
+
+`with_context: false` does what the tag's `only` keyword did.
+
+---
+
+## Rector
+
+Projects that set `convention.rector.enabled: true` run Rector with the
+drupal-rector deprecation sets. From Drupal 11.4 these require
+`#[RunTestsInSeparateProcesses]` on every concrete subclass of `KernelTestBase`
+or `BrowserTestBase`: kernel, functional and functional JavaScript tests. Unit
+tests and abstract base classes go without it.
+
+```php
+use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+
+#[RunTestsInSeparateProcesses]
+final class OrderExportCreateTest extends KernelTestBase {}
+```
 
 ---
 
@@ -612,6 +633,7 @@ final readonly class NodeHooks {
 ```
 
 Key points:
+
 - `final readonly class` when no mutable state
 - Constructor promotion with `private readonly`
 - One blank line before `return`
@@ -838,32 +860,3 @@ final readonly class NodeRepository implements NodeRepositoryInterface {
 
 }
 ```
-
----
-
-## Quick Checklist
-
-Before writing any PHP, mentally run through this list:
-
-1. `declare(strict_types=1);` at the top
-2. `use` statements sorted alphabetically
-3. Global functions prefixed with `\` — `\count()`, `\array_map()`, etc.
-4. Trailing commas on multi-line calls, declarations, and arrays
-5. Blank line before `return` and `continue`
-6. Class members in correct order: traits, constants, properties, constructor, public methods, other methods, magic methods
-7. Return type hints on every method
-8. `@phpstan-param` / `@phpstan-return` for overridden methods
-9. `final` on classes not designed for extension
-10. `assert()` for type narrowing, not `@phpstan-ignore`
-11. Method complexity under 10 — extract helpers if needed
-12. No debug statements (`var_dump`, `die`, `error_log`, etc.)
-13. New technical terms added to `src/drupal/project-dictionary.txt`
-14. `static` keyword on closures that don't use `$this`
-15. Null-safe operator `?->` where applicable
-16. No `empty()` — use explicit comparisons (`=== null`, `=== ''`, `=== []`)
-17. Only booleans in `if` conditions — no bare `if ($variable)`
-18. `\in_array($v, $arr, true)` — always pass strict `true` as third param
-19. No short ternary `?:` — use `??` or full ternary with explicit condition
-20. Array params always typed — `array<array-key, mixed>` at minimum, not bare `array`
-21. `@SuppressWarnings("PHPMD.X")` with double quotes (not unquoted)
-22. Don't promote constructor params that are forwarded to `parent::__construct()`
