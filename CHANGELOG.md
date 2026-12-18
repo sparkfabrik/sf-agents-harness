@@ -11,6 +11,7 @@ Changes are grouped by date.
 ### Changed
 
 - `sf-commit-convention` limits the commit subject to 60 characters and asks to wrap body lines at 72, matching GrumPHP's default commit message check.
+- `sf-commit-convention` counts trailers in the 72-character body width: a longer reference becomes `#N` for a same-project issue, otherwise the agent warns the user.
 
 ## [2026-12-17]
 
