@@ -21,9 +21,17 @@ Both render GitHub-flavored Markdown with headings, tables, task lists, and fenc
 
 Slack formatting depends on how the message is sent. Check the sending tool's documentation before choosing syntax.
 
+Open every message with this header, unless the user asks to leave it out, then go straight to the content with no greeting:
+
+```markdown
+> 🤖 _This was written by an AI agent on behalf of <full name> (<agentname>/<full-model-id>)._
+```
+
+- **Header.** Write the emoji as the character: connectors do not convert `:robot:`. Write the user's name from their Slack profile as plain text, not a mention, so the header notifies nobody. The identity is the one in the `Assisted-by` commit trailer.
+- **Send or draft.** Send when the user asked for a message to a channel or person they named. Otherwise create a draft, or show the text and wait for approval. Never post to a channel the user did not name.
 - **Standard Markdown tools.** Some connectors accept standard Markdown (`**bold**`, `[text](url)`, lists, and sometimes tables) and convert it. Use tables only when the tool documents table support.
 - **Raw `mrkdwn`.** Webhooks and the raw API use Slack's own syntax: `*bold*`, `_italic_`, `~strike~`, `` `code` ``, fenced code blocks, `>` quotes, and `<https://example.com|link text>`. Headings and tables do not render, so use a bold first line and short lists instead.
-- **Lead line.** Start with one bold line that states the update, because notifications and channel previews show only the first line.
-- **Threads.** Post follow-ups to a thread under the original message. Also send to the channel only when everyone needs the follow-up.
+- **Lead line.** After the header, start with one bold line that states the update, because notifications and channel previews show only the first line.
+- **Threads.** Read the recent messages first. Post follow-ups to a thread under the original message. Also send to the channel only when everyone needs the follow-up.
 - **Length.** Keep a message readable without expanding it. Split long content, or link to the issue, PR/MR, or document that holds the detail.
 - **Mentions.** Mention people only when they must act. Avoid channel-wide mentions unless the message is urgent for everyone.
