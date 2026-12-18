@@ -37,7 +37,7 @@ Inspired by [github/awesome-copilot](https://github.com/github/awesome-copilot/t
 | **sf-commit-convention**               | Enforce SparkFabrik commit conventions -- conventional commits, legacy fallback, issue refs, AI trailer                                                       | `skills/system/sf-commit-convention/`              |
 | **sf-writing-style**                   | Short, plain writing focused on what changes, without implementation stories or padding; SparkFabrik's voice for each reader, in Italian and English          | `skills/system/sf-writing-style/`                  |
 | **mermaid-diagrams**                   | Create and refactor clear Mermaid diagrams in Markdown -- flowcharts, sequence, ER, state, C4                                                                 | `skills/architecture/mermaid-diagrams/`            |
-| **archify**                            | Validated interactive diagrams, one-page explainers, and story videos as standalone HTML, with code analysis (needs Node.js)                                  | `skills/architecture/archify/`                     |
+| **archify**                            | Validated interactive diagrams, one-page explainers, and story videos as standalone HTML, with code analysis (needs Node.js and Chrome)                       | `skills/architecture/archify/`                     |
 | **spark-http-proxy**                   | Configure, run, and troubleshoot the Spark HTTP Proxy local dev proxy -- expose containers (VIRTUAL_HOST/traefik labels), mkcert HTTPS, .loc DNS              | `skills/system/spark-http-proxy/`                  |
 | **postmortem-writing**                 | Write blameless incident postmortems -- summary, quantified impact, UTC timeline, root cause and contributing factors (Five Whys), SMART action items         | `skills/operations/postmortem-writing/`            |
 | **adversarial-verify**                 | Adversarial verification (Chain-of-Verification) of code, architecture, data, docs, tests, and analysis -- red-teaming, hidden-behavior probing, stress tests | `skills/system/adversarial-verify/`                |
@@ -75,8 +75,9 @@ ajust sf-harness-category enable architecture
 ```
 
 The category weighs about 26 MB, almost all of it `archify`, which needs
-Node.js. Its bundled TypeScript compiler, about 10 MB, is an accepted exception
-to the 5 MB per-file guideline for bundled assets.
+Node.js, and Chrome or Chromium to finalize diagrams. Its bundled TypeScript
+compiler, about 10 MB, is an accepted exception to the 5 MB per-file guideline
+for bundled assets.
 
 The `operations` category holds `postmortem-writing`. Enable it for incident
 reviews:
