@@ -121,7 +121,7 @@ Check if signing is active: `git config commit.gpgsign`
 ```bash
 git commit -m "feat(rag): add document ingestion pipeline" \
   --trailer "Refs: owner/repo#35" \
-  --trailer "Assisted-by: opencode/github-copilot/claude-opus-4.6"
+  --trailer "Assisted-by: <agentname>/<full-model-id>"
 ```
 
 ### Conventional, cross-project issue
@@ -129,7 +129,7 @@ git commit -m "feat(rag): add document ingestion pipeline" \
 ```bash
 git commit -m "feat(rag): add document ingestion pipeline" \
   --trailer "Refs: sparkfabrik-innovation-team/r-d/ai/poc-drupal-rag-intelligence#35" \
-  --trailer "Assisted-by: opencode/github-copilot/claude-opus-4.6"
+  --trailer "Assisted-by: <agentname>/<full-model-id>"
 ```
 
 ### Conventional, auto-closing same-project issue
@@ -137,19 +137,19 @@ git commit -m "feat(rag): add document ingestion pipeline" \
 ```bash
 git commit -m "fix(discovery): handle symlink loops in file scanning" \
   --trailer "Closes: owner/repo#42" \
-  --trailer "Assisted-by: opencode/github-copilot/claude-opus-4.6"
+  --trailer "Assisted-by: <agentname>/<full-model-id>"
 ```
 
 ### Conventional, no issue (user confirmed none)
 
 ```bash
 git commit -m "chore(deps): bump lockfile" \
-  --trailer "Assisted-by: opencode/github-copilot/claude-opus-4.6"
+  --trailer "Assisted-by: <agentname>/<full-model-id>"
 ```
 
 ### Legacy format
 
 ```bash
 git commit -m "refs #35: add document ingestion pipeline" \
-  --trailer "Assisted-by: opencode/github-copilot/claude-opus-4.6"
+  --trailer "Assisted-by: <agentname>/<full-model-id>"
 ```

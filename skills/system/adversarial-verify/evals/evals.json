@@ -158,12 +158,12 @@
     {
       "id": 12,
       "prompt": "Stress test the authentication module — use Scale Shift and Existence Question",
-      "expected_output": "Stress technique run with Survived verdicts and forced technique variety",
+      "expected_output": "Stress technique run with Survived verdicts for the requested techniques",
       "assertions": [
         "Applies Scale Shift: tests behavior at 10x concurrent users and at zero users",
         "Applies Existence Question: challenges whether the auth abstraction layer should exist",
         "Produces Survived: yes/no verdicts for each stress test",
-        "Uses at least 3 different techniques (forced variety rule)",
+        "Applies each technique at most once",
         "Formulates steady-state hypothesis before applying stress",
         "Reports stress test results in the structured table format"
       ]

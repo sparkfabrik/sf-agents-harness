@@ -87,10 +87,11 @@ conversation, MR/PR description), ask the user:
 
 Skipping the reference is the exception, not the norm. Never silently omit it.
 
-**Always use the fully qualified project path in footers, never a bare `#N`.** A bare
+**Use the fully qualified project path in footers, not a bare `#N`.** A bare
 `#N` is ambiguous and breaks when commits are cherry-picked, mirrored, or viewed outside
 the original project. Run `git remote get-url origin`, parse the `owner/repo` path, and
-resolve a bare `#35` to `<project-path>#35`:
+resolve a bare `#35` to `<project-path>#35`. The only exception is a same-project
+trailer that would pass 72 characters: use `#N` there.
 
 - **Wrong:** `Refs: #35`, `Closes: #42`
 - **Correct:** `Refs: sparkfabrik/sf-awesome-copilot#35`, `Closes: sparkfabrik/sf-awesome-copilot#42`
@@ -105,8 +106,6 @@ keeps the reference in the subject line instead.)
 - Format: `Assisted-by: <agentname>/<full-model-id>` (agent name MUST be all lowercase)
 - Applied via the `--trailer` flag on `git commit`
 - Substitute your own runtime identity (agent name and model ID)
-
-Example: `Assisted-by: opencode/github-copilot/claude-opus-4.6`
 
 The same `<agentname>/<full-model-id>` string goes in the AI attribution header that
 the `glab` and `gh` skills require on issues, MRs, PRs and comments, so a reader sees
@@ -137,7 +136,7 @@ bodies, so subjects, titles, and descriptions all read the same way.
 ```bash
 git commit -m "feat(rag): add document ingestion pipeline" \
   --trailer "Refs: owner/repo#35" \
-  --trailer "Assisted-by: opencode/github-copilot/claude-opus-4.6"
+  --trailer "Assisted-by: <agentname>/<full-model-id>"
 ```
 
 For cross-project issues, auto-closing, legacy format, GPG signing, and non-interactive
