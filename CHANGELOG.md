@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-23]
+
+### Changed
+
+- `sf-commit-convention` examples use a placeholder for the agent and model instead of a fixed model ID.
+- `adversarial-verify` uses the stress techniques that fit the claims, with no minimum of three.
+
+### Removed
+
+- `adversarial-verify`: the closing list of anti-patterns, which repeated the steps.
+
+### Fixed
+
+- `sf-commit-convention` states the 72-character exception next to the rule on fully qualified references.
+
 ## [2026-12-21]
 
 ### Changed
