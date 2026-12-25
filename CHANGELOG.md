@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-25]
+
+### Added
+
+- `birdcp` system skill: copies files and folders between the user's own NetBird devices, synced from release `v0.1.1` of [paolomainardi/birdcp](https://github.com/paolomainardi/birdcp).
+
 ## [2026-12-21]
 
 ### Changed

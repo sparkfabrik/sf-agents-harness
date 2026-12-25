@@ -11,6 +11,12 @@
       }
     },
     {
+      "name": "birdcp",
+      "repo": "paolomainardi/birdcp",
+      "ref": "v0.1.1",
+      "path": "skills/birdcp"
+    },
+    {
       "name": "doc-coauthoring",
       "repo": "anthropics/skills",
       "ref": "main",
