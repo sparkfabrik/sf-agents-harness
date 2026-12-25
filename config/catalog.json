@@ -22,6 +22,9 @@
     "angular-new-app": {
       "description": "Create modern Angular applications with Angular CLI"
     },
+    "birdcp": {
+      "description": "Copy files between your own NetBird devices"
+    },
     "doc-coauthoring": {
       "description": "Co-author docs, proposals, and technical specs"
     },
