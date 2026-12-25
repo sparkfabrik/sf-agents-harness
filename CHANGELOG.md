@@ -10,7 +10,7 @@ Changes are grouped by date.
 
 ### Added
 
-- `birdcp` system skill: copies files and folders between the user's own NetBird devices, synced from release `v0.1.1` of [paolomainardi/birdcp](https://github.com/paolomainardi/birdcp).
+- `birdcp` system skill: copies files and folders between the user's own NetBird devices, synced from the latest release of [paolomainardi/birdcp](https://github.com/paolomainardi/birdcp).
 
 ## [2026-12-21]
 

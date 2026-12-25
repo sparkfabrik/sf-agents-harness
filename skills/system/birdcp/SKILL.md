@@ -1,6 +1,11 @@
 ---
 name: birdcp
-description: Copy files and folders between the user's own NetBird devices with the birdcp command line tool. Use this skill whenever the user wants to send, copy, move or share a file, folder, screenshot, log or build output to another of their machines ("send this to my mac", "copy the report to my desktop", "get this file onto my laptop"), mentions birdcp, asks for a Taildrop or AirDrop equivalent on NetBird, or has trouble with birdcp login, its service or its devices, even when they do not name the tool.
+description: >-
+  Copy files and folders between the user's own NetBird devices with birdcp. 
+  Use when the user wants to send, copy or move a file, folder, screenshot or 
+  build output to another of their machines ("send this to my mac", "get the 
+  report onto my laptop"), or has trouble with birdcp login, its service or 
+  its devices, even when they do not name the tool.
 ---
 
 
