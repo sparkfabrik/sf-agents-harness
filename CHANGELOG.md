@@ -6,7 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
-## [2026-12-23]
+## [2026-12-27]
+
+### Added
+
+- `sf-warp` system skill: reaches Warp peers and internal apps, and shares a local port with `netbird expose` behind a PIN, a password or a group sign-in.
 
 ### Changed
 
@@ -20,6 +24,12 @@ Changes are grouped by date.
 ### Fixed
 
 - `sf-commit-convention` states the 72-character exception next to the rule on fully qualified references.
+
+## [2026-12-25]
+
+### Added
+
+- `birdcp` system skill: copies files and folders between the user's own NetBird devices, synced from the latest release of [paolomainardi/birdcp](https://github.com/paolomainardi/birdcp).
 
 ## [2026-12-21]
 
