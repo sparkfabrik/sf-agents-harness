@@ -12,6 +12,19 @@ Changes are grouped by date.
 
 - `sf-warp` system skill: reaches Warp peers and internal apps, and shares a local port with `netbird expose` behind a PIN, a password or a group sign-in.
 
+### Changed
+
+- `sf-commit-convention` examples use a placeholder for the agent and model instead of a fixed model ID.
+- `adversarial-verify` uses the stress techniques that fit the claims, with no minimum of three.
+
+### Removed
+
+- `adversarial-verify`: the closing list of anti-patterns, which repeated the steps.
+
+### Fixed
+
+- `sf-commit-convention` states the 72-character exception next to the rule on fully qualified references.
+
 ## [2026-12-25]
 
 ### Added

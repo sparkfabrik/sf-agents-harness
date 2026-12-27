@@ -192,7 +192,7 @@ For each claim, **read the actual artifact** and trace execution or logic:
 
 Apply targeted stress techniques to claims that passed initial verification. The goal: determine what is **genuinely robust** (Survived: yes) vs **merely unexamined**.
 
-**Forced variety rule:** each run must use at least 3 different techniques. Never apply the same technique twice in one run.
+**Technique choice:** use the techniques that fit the claims under review. Never apply the same technique twice in one run.
 
 | Technique | What it does | Apply to |
 |-----------|-------------|---------|
@@ -310,20 +310,3 @@ If the project uses `.claude/agent-trust.json`: bug found → author -1, false p
 - [AuditBench](https://alignment.anthropic.com/2026/auditbench/) — Anthropic, 2026
 - [Strengthening Red Teams](https://alignment.anthropic.com/2025/strengthening-red-teams/) — Anthropic, 2025
 - [Principles of Chaos Engineering](https://principlesofchaos.org/)
-
-## Anti-patterns to avoid
-
-- **Don't trust "looks correct"** — trace the actual execution
-- **Don't skip "simple" code** — simple code has simple bugs
-- **Don't accept "it worked in testing"** — testing doesn't cover edge cases
-- **Don't dismiss low-probability scenarios** — rare events happen every session at scale
-- **Don't trust comments** — comments lie, code doesn't
-- **Don't verify only one domain** — if code changed, check if SPEC.md still matches
-- **Don't skip ground truth** — without a reference, you can't verify anything
-- **Don't auto-update project docs** — always propose, never write without confirmation
-- **Don't stop at individual bugs** — abstract to failure categories and search for patterns
-- **Don't trust the interface** — probe the actual behavior, not what the code advertises
-- **Don't collect evidence without hypotheses** — every finding needs a conclusion
-- **Don't claim absence without stating where you looked** — "X doesn't exist" requires citing what you checked
-- **Don't report only problems** — stress tests that survive are equally valuable findings
-- **Don't use the same technique twice** — forced variety prevents analytical tunnel vision
