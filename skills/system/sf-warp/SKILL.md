@@ -16,26 +16,30 @@ Warp is the SparkFabrik private network, built on NetBird. The managed settings 
 
 - `netbird status -d` lists the peers this device can see, by full name and NetBird IP. Connect to the full name it prints, never a short one: `ssh user@<full peer name>`.
 - `netbird networks ls` lists the networks and app domains routed through Warp.
-- `NetBird is not connected` or no peers: the user runs `netbird up`. When it prints a sign-in link, give the link to the user; do not open it, it signs in as them.
-- A peer that is listed but refuses the connection is blocked by an access policy. Tell the user; policies change only through the platform team.
+- `NetBird is not connected` or no peers: run `netbird up` in the background. When it prints a sign-in link, give the link to the user; do not open it, it signs in as them.
+- A peer that refuses a connection: check its status in `netbird status -d`. If it is connected, an access policy or the service on the peer is blocking it. Tell the user; policies change only through the platform team.
 
 ## Share a local port
 
-`netbird expose` publishes a local HTTP port on a public HTTPS address until the command stops. Always protect it with one of these, because without one anyone with the address gets in:
+`netbird expose` publishes a local port on a public HTTPS address until the command stops. Run it only when the user asks, for the port they name. Always protect it with one of these, because without one anyone with the address gets in:
 
 - `--with-user-groups <group>`: colleagues sign in, and only members of the group get through.
-- `--with-pin <6 digits>`: for people without an account. Generate the PIN, never pick an easy one: `python3 -c 'import secrets;print(f"{secrets.randbelow(10**6):06d}")'`.
+- `--with-pin <6 digits>`: for people without an account.
 - `--with-password <password>`: the same, with a password.
 
+Generate the PIN or password, never pick one yourself:
+
 ```sh
-netbird expose --with-pin 482913 --with-name-prefix demo 8080
+PIN=$(python3 -c 'import secrets;print(f"{secrets.randbelow(10**6):06d}")')
+# password: python3 -c 'import secrets;print(secrets.token_urlsafe(16))'
+netbird expose --with-pin "$PIN" --with-name-prefix demo 8080
 ```
 
 1. Run it in the background: it stays up until stopped.
 2. Wait for `Service exposed successfully!`, then give the user the `URL` line and the PIN or password.
-3. Stop it when the user is done, or tell them it is still running and how to stop it.
+3. When the user is done, stop the process (Ctrl+C or `kill`): the address stops answering. Otherwise tell them it is still running and how to stop it.
 
-Keep the default `--protocol http`. Other protocols get no PIN, password or sign-in. If the command is refused, this device is not allowed to expose ports: tell the user.
+Keep the default `--protocol http`: other protocols get no PIN, password or sign-in. The local port must serve plain HTTP; if the app serves only HTTPS, tell the user instead of changing the protocol. If the command is refused, this device is not allowed to expose ports: tell the user.
 
 ## Related skills
 
