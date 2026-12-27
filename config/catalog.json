@@ -82,6 +82,9 @@
     "sf-writing-style": {
       "description": "Plain writing and SparkFabrik's voice in Italian and English"
     },
+    "sf-warp": {
+      "description": "Warp network: peers, internal apps, sharing a local port"
+    },
     "skill-creator": {
       "description": "Create, iterate, and benchmark agent skills"
     },
