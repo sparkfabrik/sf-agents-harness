@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-28]
+
+### Changed
+
+- Upstream skill sync: refresh `angular/angular-developer`, `architecture/domain-modeling`, and `system/birdcp` from the declared source repositories.
+
 ## [2026-12-27]
 
 ### Added
