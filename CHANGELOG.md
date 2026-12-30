@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project has no semantic versioning — the latest commit is the current version.
 Changes are grouped by date.
 
+## [2026-12-30]
+
+### Added
+
+- `gh` and `glab`: a fresh agent reviews a risky or large change once, after the PR/MR is open, and posts its findings as comments.
+
 ## [2026-12-27]
 
 ### Added

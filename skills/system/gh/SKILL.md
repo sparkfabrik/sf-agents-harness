@@ -292,6 +292,16 @@ Breaking changes append `!` before the colon: `feat(api)!: change response forma
 5. **Assign**: pass `--assignee` to `gh pr create` and assign its issue, following [Assign the work to its owner](#assign-the-work-to-its-owner).
 6. **Return the PR URL** to the user.
 
+### Review a risky or large PR
+
+When you open a PR for a risky or large change, have a fresh agent review it once. Do this after opening the PR, so the comments stay on it.
+
+- **Brief.** Give the reviewer only the PR and its issue, never your conclusions.
+- **Findings.** The reviewer posts each one as an [inline review comment](#creating-a-new-inline-review-comment), so it has its own thread.
+- **Answers.** Fix what matters and reply to every finding in its thread, with the reason when you reject it. Add no code for low-severity findings.
+
+This review and its replies need no confirmation. Skip it for other changes, and say so when you cannot start a separate agent.
+
 ### Reviewing and managing PRs
 
 ```bash
@@ -412,7 +422,7 @@ When the user asks to respond to review comments on a PR, follow this workflow:
 4. **Draft replies** and get user confirmation before posting.
 5. **Post replies** using the replies endpoint for each comment.
 
-Never post replies without showing them to the user first.
+Never post replies without showing them to the user first, except in the [review you started yourself](#review-a-risky-or-large-pr).
 
 ### Editing and deleting comments
 
@@ -576,7 +586,7 @@ All search commands support `--json`, `--jq`, and `--limit` for structured outpu
 
 ## Safety Protocol
 
-**Your default role is read-only.** Do NOT proactively suggest, offer, or execute state-changing operations. Only perform write or mutating operations when the user explicitly asks for them, except the assignments in [Assign the work to its owner](#assign-the-work-to-its-owner).
+**Your default role is read-only.** Do NOT proactively suggest, offer, or execute state-changing operations. Only perform write or mutating operations when the user explicitly asks for them, except the assignments in [Assign the work to its owner](#assign-the-work-to-its-owner) and the [review of a risky or large PR](#review-a-risky-or-large-pr).
 
 ### Tier 1 -- FORBIDDEN (never execute these)
 

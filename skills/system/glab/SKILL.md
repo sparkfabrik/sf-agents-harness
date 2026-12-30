@@ -344,6 +344,16 @@ Breaking changes append `!` before the colon: `feat(api)!: change response forma
 5. **Assign**: pass `--assignee` to `glab mr create` and assign its issue, following [Assign the work to its owner](#assign-the-work-to-its-owner).
 6. **Return the MR URL** to the user.
 
+### Review a risky or large MR
+
+When you open an MR for a risky or large change, have a fresh agent review it once. Do this after opening the MR, so the comments stay on it.
+
+- **Brief.** Give the reviewer only the MR and its issue, never your conclusions.
+- **Findings.** The reviewer posts them as comments on the MR. `glab mr note create 15 --file <path> --line <n> --message "..."` opens a thread on a line, and `--reply <discussion-id>` in place of `--file` and `--line` answers it.
+- **Answers.** Fix what matters and reply to every finding in its thread, with the reason when you reject it. Add no code for low-severity findings.
+
+This review and its replies need no confirmation. Skip it for other changes, and say so when you cannot start a separate agent.
+
 ### Reviewing and managing MRs
 
 ```bash
@@ -399,7 +409,7 @@ No `glab` subcommand reads repository files: use `glab api` with the Repository 
 
 ## Safety Protocol
 
-**Your default role is read-only.** Do NOT proactively suggest, offer, or execute state-changing operations. Only perform write or mutating operations when the user explicitly asks for them, except the assignments in [Assign the work to its owner](#assign-the-work-to-its-owner).
+**Your default role is read-only.** Do NOT proactively suggest, offer, or execute state-changing operations. Only perform write or mutating operations when the user explicitly asks for them, except the assignments in [Assign the work to its owner](#assign-the-work-to-its-owner) and the [review of a risky or large MR](#review-a-risky-or-large-mr).
 
 ### Tier 1 -- FORBIDDEN (never execute these)
 
