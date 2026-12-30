@@ -9,7 +9,7 @@ There is no `gh pr` subcommand for inline comments, so these use `gh api`.
 ```bash
 # List all review comments on PR #15
 gh api repos/{owner}/{repo}/pulls/15/comments \
-  --jq '.[] | {id, user: .user.login, path, line, body: (.body | .[0:80])}'
+  --jq '.[] | {id, in_reply_to_id, user: .user.login, path, line, body: (.body | .[0:80])}'
 ```
 
 Each comment has an `id` field. Top-level review comments have no `in_reply_to_id`; replies do.

@@ -76,7 +76,7 @@ A short, human-readable phrase in sentence case, under about 60 characters, with
 
 ### Templates
 
-Before creating an issue, look for templates in `.github/ISSUE_TEMPLATE/`, with `gh api repos/{owner}/{repo}/contents/.github/ISSUE_TEMPLATE --jq '.[].name'` when you have no checkout. If there are any, ask the user which one to use unless they named it, then pass `--template "<name>"`.
+Before creating an issue, look for templates in `.github/ISSUE_TEMPLATE/`, with `gh api repos/acme/webapp/contents/.github/ISSUE_TEMPLATE --jq '.[].name'` when you have no checkout: write the real path, because `gh api` has no `-R`. If there are any, ask the user which one to use unless they named it, then pass `--template "<name>"`.
 
 ### Labels
 
@@ -92,7 +92,7 @@ For a goal split into several issues, **create the parent first**, then each chi
 
 1. **Inspect** `git status`, `git log <base>...HEAD --oneline` and `git diff <base>...HEAD`.
 2. **Draft** from the actual diff and the linked issue. `Closes #42` closes the issue on merge.
-3. **Push** with `git push -u origin HEAD`.
+3. **Push** with `git push -u origin HEAD` only when the branch has no upstream. Otherwise use `git push`.
 4. **Create** with `gh pr create`, including `--base`, `--reviewer` or `--draft` when they apply, and assign the PR and its issue.
 5. **Return the PR URL.**
 

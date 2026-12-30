@@ -129,7 +129,7 @@ Without native epics, an epic is an issue titled `[EPIC] <goal>`. **Create it be
 
 1. **Inspect** `git status`, `git log <base>...HEAD --oneline` and `git diff <base>...HEAD`.
 2. **Draft** from the actual diff and the linked issue. Ask the user before adding `Closes group/project#42`, which closes the issue on merge. Otherwise write `Relates to`.
-3. **Push** with `git push -u origin HEAD`.
+3. **Push** with `git push -u origin HEAD` only when the branch has no upstream. Otherwise use `git push`.
 4. **Create** with `glab mr create`, including `--target-branch`, `--reviewer`, `--label` or `--draft` when they apply, and assign the MR and its issue.
 5. **Return the MR URL.**
 
@@ -151,7 +151,7 @@ This review and its replies need no confirmation. Skip it for other changes, and
 
 ### Reviewing and updating MRs
 
-Read `glab mr view 15 --comments`, `glab mr diff 15` and `glab ci status` first. `glab mr approve 15` is the formal approval; `glab mr note 15 --message "..."` posts a comment. They are separate steps.
+Read `glab mr view 15 --comments`, `glab mr diff 15` and `glab ci get --merge-request 15` first. `glab mr approve 15` is the formal approval; `glab mr note 15 --message "..."` posts a comment. They are separate steps.
 
 **`--description` replaces the whole text**, on `glab mr update`, `glab issue update` and `glab api -X PUT`. Fetch the live text right before every update, edit it and send it back, keeping the attribution header and what others wrote:
 
@@ -215,7 +215,7 @@ Assigning the work as described in [Assign the work to its owner](#assign-the-wo
 
 ## `glab api`
 
-- **No `--jq` flag.** Pipe to `jq`.
+- **`--jq`** is missing in older versions. Pipe to `jq` when it fails.
 - **`-f key=@file` sends the literal text `@file`.** Use `-F key=@file` to send the file's content.
 - **`--paginate` prints one array per page.** Merge them with `jq -s 'add | .[].title'`.
 

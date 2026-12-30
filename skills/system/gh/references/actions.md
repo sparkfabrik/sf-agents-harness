@@ -3,7 +3,7 @@
 ## Runs
 
 ```bash
-gh run list                             # recent runs for current branch
+gh run list                             # recent runs on every branch
 gh run list --branch main               # runs on a specific branch
 gh run list --workflow "ci.yml"          # filter by workflow
 gh run list --status failure             # filter by status
