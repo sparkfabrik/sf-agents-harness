@@ -12,6 +12,15 @@ Changes are grouped by date.
 
 - `gh` and `glab`: a fresh agent reviews a risky or large change once, after the PR/MR is open, and posts its findings as comments.
 
+### Changed
+
+- `gh` and `glab` are less than half their previous size. Less common commands moved to reference files.
+- `gh` and `glab` carry a short summary of the writing rules and load `sf-writing-style` for the rest.
+
+### Fixed
+
+- `glab` names `--auto-merge` instead of `--when-pipeline-succeeds`, which `glab mr merge` no longer has.
+
 ## [2026-12-27]
 
 ### Added

@@ -16,6 +16,15 @@ GITLAB_HOST=gitlab.com glab api "projects/gitlab-org%2Fterraform-provider-gitlab
 
 Telltale sign you hit the wrong host: a `404 Project Not Found` for a project you know exists. It is easy to miss when your username exists on both instances, because `glab api user` then succeeds on either host and masks which one answered. Confirm the host with `glab api --hostname <host> user` (compare the returned user id), not just the username.
 
+## Handling auth errors
+
+In Codex, an auth check that fails inside its sandbox does not establish that the user's login is invalid. Classify the failure for the relevant GitLab hostname. In other agents, stop on auth errors and offer the [login options](#logging-in).
+
+1. **Check for sandbox or connectivity errors.** Examples include `could not read the token`, denied access to the operating system keyring or `/run/user/.../bus`, `operation not permitted`, connection failures, DNS or proxy failures, and timeouts. A nonzero `glab auth status` exit code can also come from a different configured host. If the cause is unclear, use `glab api --hostname <hostname> user >/dev/null` without printing credentials.
+2. **Retry with the access the CLI needs.** If the Codex sandbox may have blocked the keyring or network, request Codex sandbox escalation for that read-only check. The execution tool's normal approval policy still applies. If the check succeeds, the user is authenticated for that host. Run each subsequent `glab` command in the normal sandbox first; request separate escalation only if that command needs it. A successful auth check does not authorize later writes. During auth diagnosis, do not extract tokens, print them, pass them in command arguments, or change credential storage.
+3. **Report access limits accurately.** If Codex sandbox escalation is unavailable or denied, explain that Codex could not reach the keyring or API. Do not call the user logged out or recommend another login based on that result. Do not switch to WebFetch, curl, or `gh`.
+4. **Handle confirmed failures.** If a check with working keyring and network access returns `401` or reports an invalid credential for the target host, stop and offer the [login options](#logging-in). A `403` may mean insufficient permission for the requested operation; report that permission problem rather than requesting a new login.
+
 ## Logging in
 
 When authentication is confirmed to be invalid, present the user with these options:
