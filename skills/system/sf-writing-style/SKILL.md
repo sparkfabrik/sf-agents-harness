@@ -193,7 +193,7 @@ This skill is the baseline for every other skill that writes prose. Whenever ano
 
 Some examples of how the baseline composes with specific skills:
 
-- **CLI writing rules.** `gh` and `glab` include the short-artifact rules directly so they do not depend on a second skill load. Keep those rules aligned with this skill.
+- **CLI writing rules.** `gh` and `glab` load this skill before publishing and carry a short summary of the short-artifact rules for when it is unavailable. Keep the summary aligned with this skill.
 - **PR/MR descriptions.** This skill owns the task-specific reference for PR/MR descriptions. Tools and guards should load this parent skill, then follow its reference routing instead of treating the reference as another skill.
 - **Client documents.** The `sf-docs` plugin (offers, documents, decks, talks) copies `references/voice.md`, `references/glossary.md` and the check from this skill and runs the check before rendering. Change them here, then sync the plugin.
 - **Mechanical layout.** The `auto-format-doc` skill handles mechanical markdown layout (prettier): this skill decides what the prose says and how it is structured, the formatter normalizes whitespace and syntax afterwards.
