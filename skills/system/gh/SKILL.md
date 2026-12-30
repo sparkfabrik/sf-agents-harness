@@ -297,7 +297,7 @@ Breaking changes append `!` before the colon: `feat(api)!: change response forma
 When you open a PR for a risky or large change, have a fresh agent review it once. Do this after opening the PR, so the comments stay on it.
 
 - **Brief.** Give the reviewer only the PR and its issue, never your conclusions.
-- **Findings.** The reviewer posts them as comments on the PR.
+- **Findings.** The reviewer posts each one as an [inline review comment](#creating-a-new-inline-review-comment), so it has its own thread.
 - **Answers.** Fix what matters and reply to every finding in its thread, with the reason when you reject it. Add no code for low-severity findings.
 
 This review and its replies need no confirmation. Skip it for other changes, and say so when you cannot start a separate agent.
